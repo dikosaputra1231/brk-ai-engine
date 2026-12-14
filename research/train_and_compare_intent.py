@@ -191,7 +191,8 @@ def format_cm_table(cm_dict: dict[str, Any]) -> str:
     labels = cm_dict["labels"]
     matrix = cm_dict["matrix"]
     short = [lbl[:12] for lbl in labels]
-    header = f"{'true \\ pred':14s} | " + " | ".join(f"{s:12s}" for s in short)
+    corner = "true \\ pred"
+    header = f"{corner:14s} | " + " | ".join(f"{s:12s}" for s in short)
     lines = [header, "-" * len(header)]
     for lbl, row in zip(labels, matrix, strict=True):
         lines.append(f"{lbl:14s} | " + " | ".join(f"{val:12d}" for val in row))
