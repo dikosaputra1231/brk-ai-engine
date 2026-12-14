@@ -32,7 +32,13 @@ Jika seluruh monorepo tim (`d:\ASAH_CAPSTONE`) atau khusus `ai_engine/` sudah be
 5. Pastikan di tab **Settings → Deploy**:
    - **Healthcheck Path:** `/health` *(otomatis terbaca dari `railway.toml`)*
    - **Serverless / App Sleeping:** aktif (`sleepApplication = true` di `railway.toml`)
-6. Buka tab **Settings → Networking → Public Networking** → klik **Generate Domain** untuk mendapatkan URL HTTPS publik (mis. `https://brk-ai-engine-production.up.railway.app`).
+6. Buka tab **Settings → Networking → Public Networking** → klik **Generate Domain** dan masukkan target port **`8080`** *(sesuai `PORT=8080` yang disuntikkan otomatis oleh Railway)* untuk mendapatkan URL HTTPS publik.
+
+**Deployment Publik Aktif Saat Ini:**
+- **Base URL:** `https://brk-ai-engine-production.up.railway.app`
+- **Swagger UI:** `https://brk-ai-engine-production.up.railway.app/docs`
+- **Health Check:** `https://brk-ai-engine-production.up.railway.app/health`
+- **GitHub Repo:** `https://github.com/dikosaputra1231/brk-ai-engine`
 
 ---
 
@@ -41,7 +47,7 @@ Jika seluruh monorepo tim (`d:\ASAH_CAPSTONE`) atau khusus `ai_engine/` sudah be
 Setelah build & deploy selesai (biasanya **1–2 menit**), uji URL publik Railway Anda dari PowerShell:
 
 ```powershell
-$BASE = "https://<SUBDOMAIN-ANDA>.up.railway.app"
+$BASE = "https://brk-ai-engine-production.up.railway.app"
 
 # 1. Cek root & health (pastikan ready=true, products_indexed=44, faqs_indexed=32)
 Invoke-RestMethod "$BASE/"

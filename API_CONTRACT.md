@@ -1,6 +1,8 @@
 # Kontrak API AI Engine (v1.0.0 — Model Mode)
 
-Kontrak ini menjadi acuan integrasi antara backend **Express.js (Full-Stack)** dan layanan **FastAPI (AI Engine)**. Jalankan layanan lokal di `http://127.0.0.1:8000`. Dokumentasi interaktif Swagger tersedia di `/docs` dan skema OpenAPI di `/openapi.json`.
+Kontrak ini menjadi acuan integrasi antara backend **Express.js (Full-Stack)** dan layanan **FastAPI (AI Engine)**.
+- **URL Publik Produksi (Railway):** `https://brk-ai-engine-production.up.railway.app` (Swagger: `/docs`, OpenAPI: `/openapi.json`)
+- **URL Lokal (Development):** `http://127.0.0.1:8000`
 
 | Metode & Path | Fungsi |
 | --- | --- |
@@ -21,6 +23,8 @@ Kontrak ini menjadi acuan integrasi antara backend **Express.js (Full-Stack)** d
   "ready": true,
   "products_indexed": 44,
   "faqs_indexed": 32,
+  "embedding_backend": "gemini",
+  "embedding_model": "gemini-embedding-001",
   "gemini_configured": true,
   "gemini_model": "gemini-3.5-flash-lite",
   "startup_error": null

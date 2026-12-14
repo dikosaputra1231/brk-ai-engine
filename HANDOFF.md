@@ -13,14 +13,14 @@
 | Penataan paket data DS (`data/local/` & `data/knowledge/`) | **DONE** | 14 file DS terbaru disalin ke `data/local/`; bundle self-contained (~108 KB) di `data/knowledge/` memakai `size_chart_clean.json` (15 baris resmi DS) & `faq_clean.json` sinkron. |
 | Dataset Intent v2 anti-leakage (`intent_dataset_v2.csv`) | **DONE** | 403 baris (`290 train / 57 val / 56 test`, sinkron split DS `67/17/16`), 0 duplikasi, 0 kebocoran `paraphrase_group`, 0 baris augmentasi di val/test. |
 | Perbandingan 2 Model Intent (`LogReg` vs `LinearSVC`, `v2.1`) | **DONE** | Pemenang: `S4_LinearSVC_DomainSignals` (`C=2,00`) → Val57 Macro-F1 **0,8964**, Val DS17 **0,8810**, Test56 Acc/Macro-F1 **0,9464 / 0,9459 (53/56)**, Test DS16 **0,8750 / 0,8162** (target ≥ 0,80 terlampaui jauh). |
-| Indeks ChromaDB + Benchmark `Hit@3` (`MiniLM-L12-v2`) | **DONE** | Golden Full Hit@3 **0,9529 (81/85)** (`MRR 0,8784`), Golden Test Hit@3 **0,9286 (13/14, `MRR 0,8929`)** (target ≥ 0,85 tercapai). |
+| Indeks ChromaDB + Benchmark `Hit@3` (`gemini-embedding-001` / `MiniLM-L12-v2`) | **DONE** | Produksi memakai `EMBEDDING_BACKEND=gemini` (`gemini-embedding-001`, 768-dim, RAM turun **1.191 MB → 212 MB**): Golden Full Hit@3 **1,0000 (85/85, `MRR 0,9922`)**, Golden Test Hit@3 **1,0000 (14/14, `MRR 1,0000`)** (target ≥ 0,85 terlampaui sempurna; mode `local` `MiniLM-L12-v2` tetap didukung dengan Hit@3 `0,9529 / 0,9286`). |
 | Integrasi FastAPI + Gemini API (`gemini-3.5-flash-lite`) + Fallback | **DONE** | `mode: "model"`, Structured JSON Output, timeout 15s, graceful degradation (`service_degraded`), `GET /`, `GET /health`, opsional `X-API-Key`, margin-aware confidence check. |
 | Uji Kontrak API, Simulasi Error & E2E Chatbot Nyata | **DONE** | Contract tests **18/18 PASS**; E2E 16 Golden Test **Ref Hit 12/14 (85,7%)**, **0 ID halusinasi**, **2/2 Golden OOS**, **10/10 `no_data`**, **10/10 `out_of_scope` (semua 4–6 ms, 0 LLM)**, latensi ~1192 ms. |
-| Paket Deploy Docker & Hugging Face Spaces (`Dockerfile`, `DEPLOY.md`) | **DONE** | 100% self-contained dengan build-time baking (CPU-only PyTorch, pre-cached `MiniLM-L12`, `intent_model.joblib`, `chroma/`). |
-| **Push & Live Deploy ke Hugging Face Spaces** | **PENDING** | Tinggal buat Space HF, set Secret `GEMINI_API_KEY`, dan push/upload isi `ai_engine/` sesuai `DEPLOY.md`. |
-| **Integrasi Online dengan Express FS & `04_rag_evaluation.ipynb` DS** | **PENDING** | Menunggu URL publik HF Spaces live lalu kirim ke FS & DS. |
+| Paket Deploy Docker Ringan (`Dockerfile`, `requirements-deploy.txt`, `railway.toml`) | **DONE** | 100% self-contained (~212 MB RAM, tanpa PyTorch), build-time training `intent_model.joblib`, auto-build ChromaDB ~2 detik saat startup, `sleepApplication = true` (App Sleeping). |
+| **Inisialisasi Git & Push ke GitHub** | **DONE** | Repo aktif di `https://github.com/dikosaputra1231/brk-ai-engine` (branch `main`, *secret scan* bersih — `.env`, `.venv/`, `data/local/`, `model_assets/*` ter-ignore). |
+| **Live Deploy ke Railway & Verifikasi URL Publik** | **DONE** | URL publik aktif: **`https://brk-ai-engine-production.up.railway.app`** (Swagger: **`/docs`**). **10/10 live checks PASS** (`/`, `/health`, `/docs`, CORS, validasi 422, `BRK-999`, OOS Layer 1, dan 3 live chat ID/slang/EN). |
+| **Integrasi Online dengan Express FS & `04_rag_evaluation.ipynb` DS** | **PENDING** | URL publik Railway sudah siap dibagikan ke tim FS & DS untuk integrasi backend dan evaluasi notebook. |
 | **Evaluasi Penuh 40 Pertanyaan (`--count 40`)** | **PENDING** | Opsional untuk mengisi tabel 40 jawaban Project Plan (`evaluate_e2e_chatbot --count 40 --delay 4.0`). |
-| **Inisialisasi Git & Push ke GitHub Tim** | **PENDING** | Saat ini workspace belum berupa repo Git (syarat checklist kolaborasi). |
 
 ---
 
@@ -36,12 +36,12 @@
    - `SlangNormalizer` (kamus singkatan chat seperti `hrg`, `brp`, `bhn`, `uk`, `ld`, `po`, `item`, `cewek/cowok`) + `FeatureUnion` (`Word TF-IDF 1–2` + `Char_wb TF-IDF 3–5` + 10 fitur numerik `DomainSignalExtractor`, `sublinear_tf=True`) + `LinearSVC(C=2.0, class_weight="balanced")`.
    - `services/chat.py` mendukung pengecekan low-confidence yang sadar tipe skor (`margin < 0,15` untuk `LinearSVC`, `proba < 0,45` untuk `LogisticRegression`).
 3. **Hybrid Multi-Source ChromaDB (`rag_retriever.py`):**
-   - 2 koleksi cosine (`products`: 44, `faqs`: 32) dengan embedding lokal `paraphrase-multilingual-MiniLM-L12-v2`.
+   - 2 koleksi cosine (`products`: 44, `faqs`: 32) mendukung 2 backend embedding via `EMBEDDING_BACKEND`: default produksi **`gemini`** (`gemini-embedding-001`, 768-dim, hemat RAM ~212 MB, fallback leksikal otomatis bila API embedding tidak terjangkau) dan opsional riset lokal **`local`** (`paraphrase-multilingual-MiniLM-L12-v2`).
    - Tidak memfilter keras 1 koleksi karena **56% pertanyaan DS (48/85)** membutuhkan `BRK + FAQ` sekaligus; dilengkapi exact lookup `product_id` & regex `BRK-\d+`, pengayaan sinonim ID–EN ringan, dan bonus overlap leksikal.
    - **Size Chart lengkap (15 baris: 12 DS + `Women 3L` + `All Size Armhole 120 cm` + `All Size Arm Sleeves 130 cm`)** digabungkan ke dokumen `FAQ-007` agar `source_id` tetap `"FAQ-007"` (cocok 100% dengan `rag_golden_eval` & skema FS).
 4. **3 Lapis Pengaman OOS & Grounding + Graceful Degradation:**
    - **Lapis 1:** `intent_model.joblib` menolak OOS langsung (~7 ms, 0 panggilan Gemini).
-   - **Lapis 2:** Ambang cosine similarity ChromaDB `< 0,35` (tanpa exact ID) menolak query asing tanpa Gemini.
+   - **Lapis 2:** Ambang cosine similarity ChromaDB terkalibrasi per backend (`< 0,62` untuk `gemini`, `< 0,35` untuk `local`, tanpa exact ID) menolak query asing tanpa Gemini.
    - **Lapis 3:** Gemini API (`gemini-3.5-flash-lite`, Free Tier \$0, timeout 15s) memakai Structured JSON Output (`answer`, `status`, `used_source_ids`) + filter anti-halusinasi ID + bahasa adaptif (ID/EN).
    - **Kegagalan Gemini (timeout / 429 quota / provider error):** HTTP 200 dengan `status: "service_degraded"`, `detail` kode error, serta ringkasan fakta lokal + `references` dari ChromaDB.
 5. **Catatan Penting Model Gemini:**
@@ -60,7 +60,7 @@
 - `schemas/chat.py` — `ChatRequest`, `ChatResponse` (termasuk `service_degraded` & `detail`), `SourceReference`.
 - `services/chat.py` — `ChatbotService` (`model` & `mock` mode) + `_build_local_fallback_answer`.
 - `services/gemini_generator.py` — SDK `google-genai`, `SYSTEM_PROMPT` few-shot, Structured Output, timeout 15s.
-- `Dockerfile`, `.dockerignore`, `DEPLOY.md`, `requirements.txt`, `.env.example`, `API_CONTRACT.md`, `README.md`.
+- `Dockerfile`, `.dockerignore`, `railway.toml`, `requirements-deploy.txt`, `DEPLOY.md`, `requirements.txt`, `.env.example`, `API_CONTRACT.md`, `README.md`.
 
 ### Data & Skrip Research
 - `data/knowledge/` *(ter-track Git, ~108 KB)*: `katalog_produk_clean.json`, `faq_clean.json`, `size_chart_clean.json` (15 baris resmi DS).
@@ -76,6 +76,14 @@
 ---
 
 ## 4. Titik Sinkronisasi dengan Divisi Lain
+
+### URL Publik Live (Siap Pakai untuk FS, DS & Mentor)
+- **Base URL:** `https://brk-ai-engine-production.up.railway.app`
+- **Health Check:** `https://brk-ai-engine-production.up.railway.app/health`
+- **Chat Endpoint:** `POST https://brk-ai-engine-production.up.railway.app/api/v1/chat`
+- **Swagger UI:** `https://brk-ai-engine-production.up.railway.app/docs`
+- **GitHub Repo AI Engine:** `https://github.com/dikosaputra1231/brk-ai-engine`
+- *Catatan App Sleeping:* Setelah ~10 menit tanpa traffic, container masuk mode tidur (hemat kredit Railway) dan otomatis bangun pada request pertama dalam ~15–20 detik; request berikutnya ~0,3–2 detik.
 
 ### Full-Stack (FS)
 - **Status FS terakhir:** Storefront mobile-first, Express API, Joi validation, dan integrasi rekomendasi DS sudah selesai; tersisa integrasi chatbot via Backend Express, penyimpanan `chat_logs`, penanganan error AI di UI, dan deploy online.
