@@ -20,7 +20,7 @@
 | **Inisialisasi Git & Push ke GitHub** | **DONE** | Repo aktif di `https://github.com/dikosaputra1231/brk-ai-engine` (branch `main`, *secret scan* bersih — `.env`, `.venv/`, `data/local/`, `model_assets/*` ter-ignore). |
 | **Live Deploy ke Railway & Verifikasi URL Publik** | **DONE** | URL publik aktif: **`https://brk-ai-engine-production.up.railway.app`** (Swagger: **`/docs`**). **10/10 live checks PASS** (`/`, `/health`, `/docs`, CORS, validasi 422, `BRK-999`, OOS Layer 1, dan 3 live chat ID/slang/EN). |
 | **Integrasi Online dengan Express FS & `04_rag_evaluation.ipynb` DS** | **PENDING** | URL publik Railway sudah siap dibagikan ke tim FS & DS untuk integrasi backend dan evaluasi notebook. |
-| **Evaluasi Penuh 40 Pertanyaan (`--count 40`)** | **PENDING** | Opsional untuk mengisi tabel 40 jawaban Project Plan (`evaluate_e2e_chatbot --count 40 --delay 4.0`). |
+| **Evaluasi Penuh 40 Pertanyaan (`--count 40`)** | **DONE** | 60 skenario (`40` Golden berimbang 20 produk + 20 FAQ + `10 no_data` + `10 OOS`) di `e2e_chatbot_report.json`: **Ref Hit 38/40 (95,0%)**, **0 ID halusinasi**, **10/10 OOS** (8–14 ms, 0 LLM), 8 Golden & 3 `no_data` terkena lonjakan transient 503 Gemini Free Tier → sudah ditambah 1× auto-retry di `gemini_generator.py`. |
 
 ---
 

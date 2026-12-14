@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeoutError
 from dataclasses import dataclass
 from typing import Literal
@@ -185,14 +186,31 @@ class GeminiGenerator:
 
         prompt = build_context_prompt(user_message, intent, chunks, product_id=product_id)
 
-        try:
-            with ThreadPoolExecutor(max_workers=1) as pool:
-                future = pool.submit(self._invoke_sdk, prompt)
-                raw_text = future.result(timeout=self.timeout_seconds)
-        except GeminiGenerationError:
-            raise
-        except Exception as exc:
-            raise _classify_provider_error(exc) from exc
+        deadline = time.monotonic() + self.timeout_seconds
+        raw_text: str | None = None
+        for attempt in range(2):
+            remaining = deadline - time.monotonic()
+            if remaining <= 0.5:
+                raise GeminiGenerationError(
+                    "GEMINI_TIMEOUT",
+                    f"Permintaan ke Gemini melewati batas waktu ({self.timeout_seconds:.0f}s).",
+                )
+            try:
+                with ThreadPoolExecutor(max_workers=1) as pool:
+                    future = pool.submit(self._invoke_sdk, prompt)
+                    raw_text = future.result(timeout=remaining)
+                break
+            except GeminiGenerationError:
+                raise
+            except Exception as exc:
+                classified = _classify_provider_error(exc)
+                # Retry once on transient 5xx/provider hiccup if enough timeout budget remains
+                if attempt == 0 and classified.code == "GEMINI_PROVIDER_ERROR" and (deadline - time.monotonic()) > 3.5:
+                    time.sleep(0.8)
+                    continue
+                raise classified from exc
+
+        assert raw_text is not None
 
         try:
             parsed_json = json.loads(raw_text)
