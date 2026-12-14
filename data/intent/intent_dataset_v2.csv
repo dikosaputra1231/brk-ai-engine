@@ -1,0 +1,404 @@
+question_id,text,intent,original_intent,paraphrase_group,split,data_origin,source_dataset
+DS-TQ-001,Jenis bahan kain apa saja yang digunakan pada koleksi Batik Riana Kesuma?,product_detail,tanya_bahan,ds:GRP-001,test,ds_golden_synthetic,ds_intent_v1
+DS-TQ-002,"Apa perbedaan antara bahan Silk, Silk Crepe, dan Bamboo Silk pada koleksi dress dan selendang?",product_detail,tanya_bahan,ds:GRP-002,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-003,Apakah busana siap pakai seperti Kebaya Janggan dan Outer Blazer sudah dilengkapi lapisan furing?,product_detail,tanya_bahan,ds:GRP-003,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-004,Apakah Batik Riana Kesuma menyediakan kain batik lembaran yang belum dijahit?,product_detail,tanya_bahan,ds:GRP-004,validation,ds_golden_synthetic,ds_intent_v1
+DS-TQ-005,Pilihan ukuran standar apa saja yang tersedia untuk busana wanita dan pria?,product_detail,cek_ukuran,ds:GRP-005,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-006,Bagaimana panduan lingkar dada standar untuk busana wanita dan kemeja pria?,product_detail,cek_ukuran,ds:GRP-006,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-007,Apakah pelanggan dapat memesan ukuran khusus (custom size) sesuai ukuran tubuh sendiri?,product_detail,cek_ukuran,ds:GRP-007,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-008,"Berapa dimensi ukuran untuk koleksi Shawl, Stole, dan Silk Batik Scarf?",product_detail,cek_ukuran,ds:GRP-008,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-009,Apakah produk yang sudah dibeli dapat ditukar apabila ukurannya kebesaran atau kekecilan?,product_detail,cek_ukuran,ds:GRP-009,validation,ds_golden_synthetic,ds_intent_v1
+DS-TQ-010,Apakah Batik Riana Kesuma memiliki koleksi yang menggunakan pewarna alami?,product_detail,tanya_warna,ds:GRP-010,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-011,Apakah warna asli produk akan sama persis dengan foto yang tampil di website?,product_detail,tanya_warna,ds:GRP-011,validation,ds_golden_synthetic,ds_intent_v1
+DS-TQ-012,Palet warna apa saja yang mendominasi koleksi Indonesia Fashion Week 2026?,product_detail,tanya_warna,ds:GRP-012,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-013,Apakah batik pewarna alami akan luntur saat pencucian pertama?,product_detail,tanya_warna,ds:GRP-013,test,ds_golden_synthetic,ds_intent_v1
+DS-TQ-014,Bagaimana cara mencuci busana batik berbahan sutra dan kebaya brokat agar tidak rusak?,product_detail,panduan_perawatan,ds:GRP-014,test,ds_golden_synthetic,ds_intent_v1
+DS-TQ-015,Bagaimana cara mencuci koleksi batik berbahan katun atau viscose secara manual di rumah?,product_detail,panduan_perawatan,ds:GRP-015,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-016,Bagaimana cara menjemur dan menyetrika pakaian batik agar warnanya tetap awet?,product_detail,panduan_perawatan,ds:GRP-016,validation,ds_golden_synthetic,ds_intent_v1
+DS-TQ-017,Bagaimana cara menyimpan kebaya dan batik sutra dalam jangka waktu lama di lemari?,product_detail,panduan_perawatan,ds:GRP-017,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-018,Koleksi mana yang paling direkomendasikan untuk acara resepsi pernikahan atau gala dinner?,product_search,rekomendasi_acara,ds:GRP-018,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-019,Apakah tersedia rekomendasi setelan batik untuk pertemuan bisnis atau acara semi-formal kantor?,product_search,rekomendasi_acara,ds:GRP-019,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-020,Berapa kisaran harga seluruh kategori produk di Batik Riana Kesuma?,purchase_faq,cek_harga,ds:GRP-020,test,ds_golden_synthetic,ds_intent_v1
+DS-TQ-021,Mengapa beberapa produk di katalog bertuliskan Pre-Order dan tidak mencantumkan nominal harga?,purchase_faq,cek_harga,ds:GRP-021,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-022,Apakah harga yang tercantum di katalog sudah termasuk biaya pengiriman?,purchase_faq,cek_harga,ds:GRP-022,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-023,Berapa lama estimasi waktu pengerjaan untuk produk berstatus Pre-Order?,purchase_faq,info_pemesanan,ds:GRP-023,validation,ds_golden_synthetic,ds_intent_v1
+DS-TQ-024,Ekspedisi apa yang digunakan untuk pengiriman domestik dan apakah tersedia pengiriman internasional?,purchase_faq,info_pemesanan,ds:GRP-024,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-025,Apakah Batik Riana Kesuma menerima pesanan seragam keluarga atau seragam perusahaan?,purchase_faq,info_pemesanan,ds:GRP-025,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-026,min syal batik yg paling murah brp ya hrgnya?,purchase_faq,cek_harga,ds:GRP-026,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-027,kemeja pria lengan pndk yg pewarna alam brp hrga sm warnanya?,product_detail,spesifikasi_produk,ds:GRP-027,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-028,klo ld 108 buat baju cewek msk uk apa ya min?,product_detail,cek_ukuran,ds:GRP-028,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-029,klo cowok ld 120 sm bahu 49 pake uk XL ato 3L?,product_detail,cek_ukuran,ds:GRP-029,test,ds_golden_synthetic,ds_intent_v1
+DS-TQ-030,kebaya janggan puspa yg ungu biru itu po brp lama jadinya?,purchase_faq,info_pemesanan,ds:GRP-030,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-031,outer blazer yg ada obi belt merah hrgnya brp & bhn apa?,product_detail,spesifikasi_produk,ds:GRP-031,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-032,baju setelan jeans yg blouse janggan biru msh ready? hrg brp?,product_detail,spesifikasi_produk,ds:GRP-032,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-033,jaket bomber batik yg pink biru sm jeans hrgnya brp kak?,product_detail,spesifikasi_produk,ds:GRP-033,test,ds_golden_synthetic,ds_intent_v1
+DS-TQ-034,yg green hibiscus outer set hrgnya brp ya? bhn sutra bkn?,product_detail,spesifikasi_produk,ds:GRP-034,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-035,navy janggan kebaya yg rok oranye/merah brp hrga & bhnnya?,product_detail,spesifikasi_produk,ds:GRP-035,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-036,one set long outer & pants yg biru bhnnya apa & brp hrgnya?,product_detail,spesifikasi_produk,ds:GRP-036,validation,ds_golden_synthetic,ds_intent_v1
+DS-TQ-037,sogan outer blazer yg item hrg brp min? cocok bwt ngantor ga?,product_search,rekomendasi_acara,ds:GRP-037,validation,ds_golden_synthetic,ds_intent_v1
+DS-TQ-038,klo beli uk M trs trnyata kekecilan bs tuker size ga min?,product_detail,cek_ukuran,ds:GRP-038,validation,ds_golden_synthetic,ds_intent_v1
+DS-TQ-039,byrnya bs pake kartu kredit ato dp dulu klo po?,purchase_faq,info_pemesanan,ds:GRP-039,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-040,admin cs on jam brp smpe jam brp? minggu buka ga?,purchase_faq,info_pemesanan,ds:GRP-040,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-041,kain batik hokokai yg ijo brp hrgnya? udh dijahit blm?,product_detail,spesifikasi_produk,ds:GRP-041,validation,ds_golden_synthetic,ds_intent_v1
+DS-TQ-042,kemeja pria yg lengan pnjg warna biru tua coklat hrgnya brp?,product_detail,spesifikasi_produk,ds:GRP-042,test,ds_golden_synthetic,ds_intent_v1
+DS-TQ-043,silk batik scarf yg item sm yg coklat bedanya di hrg aja ya?,product_detail,spesifikasi_produk,ds:GRP-043,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-044,viscose batik stole brp hrga & warnanya apa aja?,product_detail,spesifikasi_produk,ds:GRP-044,test,ds_golden_synthetic,ds_intent_v1
+DS-TQ-045,kemeja katun cowok dipake seharian gerah ga sih bhnnya?,product_detail,tanya_bahan,ds:GRP-045,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-046,cara order lewat web gmn ya kak? trs bs kirim ke luar negri?,purchase_faq,info_pemesanan,ds:GRP-046,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-047,blouse encim yg ada kerah rendanya warna apa & ready ga?,product_detail,spesifikasi_produk,ds:GRP-047,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-048,long outer yg all size ld nya brp cm min?,product_detail,cek_ukuran,ds:GRP-048,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-049,"yg janggan blouse hibiscus skirt set kok ada 2 hrga (5,75jt sm 4,575jt)?",purchase_faq,cek_harga,ds:GRP-049,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-050,baju yg ada gold foil di kategori womens apa aja?,product_search,rekomendasi_produk,ds:GRP-050,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-051,kemeja katun buat kondangan yang di bawah 500 ribu ada?,product_search,rekomendasi_produk,ds:GRP-051,validation,ds_golden_synthetic,ds_intent_v1
+DS-TQ-052,"Setelan blazer atau jaket batik koleksi IFW 2026 berbahan katun yang harganya di bawah 3,5 juta ada apa saja?",product_search,rekomendasi_produk,ds:GRP-052,test,ds_golden_synthetic,ds_intent_v1
+DS-TQ-053,Dress sutra warna hitam dan cokelat yang ready stock bukan pre-order ada gak?,product_search,rekomendasi_produk,ds:GRP-053,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-054,Syal atau scarf berbahan sutra warna cokelat yang harganya di bawah 800 ribu apa saja?,product_search,rekomendasi_produk,ds:GRP-054,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-055,Busana batik wanita ukuran L (LD 104 cm) yang cocok untuk acara formal dan ready stock di bawah 4 juta?,product_search,rekomendasi_acara,ds:GRP-055,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-056,Kain batik lembaran katun yang belum dijahit untuk seragam keluarga dan estimasi harga satuannya berapa?,product_search,rekomendasi_produk,ds:GRP-056,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-057,Atasan blouse wanita kasual berbahan katun warna biru untuk dipakai ke acara santai atau arisan apa saja?,product_search,rekomendasi_acara,ds:GRP-057,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-058,Kemeja batik pria lengan panjang berbahan katun pewarna alami untuk ukuran 3L (panjang tangan 63 cm) harganya berapa?,product_detail,spesifikasi_produk,ds:GRP-058,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-059,"Setelan kebaya atau rok batik koleksi IFW 2026 di atas 4,5 juta yang menggunakan bahan katun apa saja?",product_search,rekomendasi_produk,ds:GRP-059,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-060,Koleksi Long Outer wanita berwarna biru atau kombinasi hitam-biru di kategori Women's dan IFW 2026 apa saja?,product_search,rekomendasi_produk,ds:GRP-060,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-061,"Saya mau pesan One Set Classic Sogan custom size untuk acara kantor, bahannya apa, pewarnanya alami gak, dan berapa lama PO-nya?",product_detail,spesifikasi_produk,ds:GRP-061,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-062,Syal batik berbahan katun untuk hadiah di bawah 350 ribu dan berapa dimensi panjang lebarnya?,product_search,rekomendasi_produk,ds:GRP-062,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-063,Koleksi gaun panjang (Gown) berbahan sutra untuk acara gala dinner dan bagaimana cara perawatannya?,product_search,rekomendasi_acara,ds:GRP-063,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-064,Baju wanita kategori Women's yang berbahan katun (bukan sutra) dan berstatus Pre-Order apa saja?,product_search,rekomendasi_produk,ds:GRP-064,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-065,"Jika saya beli Silk Crepe Batik Shawl seharga Rp1.175.000 dan dikirim ke Singapura, apakah sudah termasuk ongkir?",purchase_faq,cek_harga,ds:GRP-065,validation,ds_golden_synthetic,ds_intent_v1
+DS-TQ-066,"Ada gak Silk Batik Blouse warna putih-cokelat atau hitam-putih, dan apakah sudah dilengkapi furing?",product_detail,spesifikasi_produk,ds:GRP-066,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-067,"Produk kategori Lainnya (Shop) di katalog apa saja, berapa harganya, dan terbuat dari bahan apa?",product_search,rekomendasi_produk,ds:GRP-067,test,ds_golden_synthetic,ds_intent_v1
+DS-TQ-068,"Saya butuh selendang berbahan sutra dengan harga di atas 1 juta rupiah, pilihan mana yang tersedia?",product_search,rekomendasi_produk,ds:GRP-068,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-069,Setelan wanita berbahan sutra di koleksi IFW 2026 yang siap beli (ready stock) dan harganya di bawah 4 juta?,product_search,rekomendasi_produk,ds:GRP-069,validation,ds_golden_synthetic,ds_intent_v1
+DS-TQ-070,"Kalau saya pesan Kebaya Janggan Puspa (BRK-004) dengan custom size, apakah bisa ditukar jika ukurannya kurang pas?",product_detail,cek_ukuran,ds:GRP-070,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-071,Apakah Batik Riana Kesuma menjual kemeja batik anak laki-laki usia 5 tahun?,out_of_scope,out_of_scope,ds:GRP-071,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-072,Ada jual sepatu hak tinggi (heels) atau sepatu pantofel motif batik gak?,out_of_scope,out_of_scope,ds:GRP-072,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-073,Apakah tersedia tas tangan kulit wanita atau clutch motif batik?,out_of_scope,out_of_scope,ds:GRP-073,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-074,Apakah Batik Riana Kesuma menyediakan layanan penyewaan kebaya dan beskap pernikahan?,out_of_scope,out_of_scope,ds:GRP-074,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-075,"Bisa bayar menggunakan cicilan Kredivo, Akulaku, atau Shopee PayLater?",out_of_scope,out_of_scope,ds:GRP-075,validation,ds_golden_synthetic,ds_intent_v1
+DS-TQ-076,Apakah tersedia layanan pembayaran COD (Bayar di Tempat) ke seluruh Indonesia?,out_of_scope,out_of_scope,ds:GRP-076,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-077,Apakah workshop Batik Riana Kesuma membuka kelas kursus membatik untuk umum?,out_of_scope,out_of_scope,ds:GRP-077,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-078,Di mana alamat lengkap pabrik produksi Batik Riana Kesuma di Pekalongan atau Solo?,out_of_scope,out_of_scope,ds:GRP-078,test,ds_golden_synthetic,ds_intent_v1
+DS-TQ-079,Apakah ada kode voucher promo diskon 50% atau program pendaftaran reseller dropship?,out_of_scope,out_of_scope,ds:GRP-079,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-080,Apakah ada garansi perbaikan gratis seumur hidup jika jahitan baju lepas?,out_of_scope,out_of_scope,ds:GRP-080,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-081,Apakah Batik Riana Kesuma memproduksi mukena sutra batik atau sarung tenun ikat pria?,out_of_scope,out_of_scope,ds:GRP-081,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-082,Apakah tersedia paket jasa make-up artist (MUA) pengantin bersama pembelian kebaya?,out_of_scope,out_of_scope,ds:GRP-082,test,ds_golden_synthetic,ds_intent_v1
+DS-TQ-083,Bagaimana prakiraan cuaca di Jakarta Selatan hari ini untuk acara garden party?,out_of_scope,out_of_scope,ds:GRP-083,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-084,Bisa rekomendasikan restoran bernuansa batik terbaik di sekitar Senayan?,out_of_scope,out_of_scope,ds:GRP-084,validation,ds_golden_synthetic,ds_intent_v1
+DS-TQ-085,Apakah Batik Riana Kesuma menjual parfum atau pengharum ruangan aroma rempah?,out_of_scope,out_of_scope,ds:GRP-085,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-086,"Do you have any silk batik dress in stock, or are they all pre-order?",product_search,rekomendasi_produk,ds:GRP-086,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-087,What is the price and material of Handmade Hokokai Batik Fabric (BRK-023)?,product_detail,spesifikasi_produk,ds:GRP-087,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-088,How much is the Bamboo Silk Batik Shawl and what colors are available?,product_detail,spesifikasi_produk,ds:GRP-088,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-089,"For Men's Indigo Natural-Dyed Cotton Batik Shirt, why is the price listed as a range?",purchase_faq,cek_harga,ds:GRP-089,validation,ds_golden_synthetic,ds_intent_v1
+DS-TQ-090,Can you explain the material and color of Lace Batik Gown (BRK-029)?,product_detail,spesifikasi_produk,ds:GRP-090,validation,ds_golden_synthetic,ds_intent_v1
+DS-TQ-091,"According to the Men's Size Chart, what are the chest size and shoulder width for size L?",product_detail,cek_ukuran,ds:GRP-091,test,ds_golden_synthetic,ds_intent_v1
+DS-TQ-092,Do you offer international shipping to Singapore and which courier do you use?,purchase_faq,info_pemesanan,ds:GRP-092,test,ds_golden_synthetic,ds_intent_v1
+DS-TQ-093,How should I clean a Silk Crepe Batik Shawl? Is dry clean mandatory?,product_detail,panduan_perawatan,ds:GRP-093,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-094,Which monochrome silk items do you have in the Women's collection?,product_search,rekomendasi_produk,ds:GRP-094,validation,ds_golden_synthetic,ds_intent_v1
+DS-TQ-095,Tell me about the Casual Janggan Blouse & Jeans Set with tumpal motifs—price and material?,product_detail,spesifikasi_produk,ds:GRP-095,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-096,What is the price difference between the two Janggan Blouse & Hibiscus Batik Skirt Set items?,purchase_faq,cek_harga,ds:GRP-096,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-097,Can I request a custom size for One Set Sutra Crep (BRK-042) and what measurements are needed?,product_detail,cek_ukuran,ds:GRP-097,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-098,What is the price of Outer Blazer & Pants Set with red obi belt (BRK-009)?,purchase_faq,cek_harga,ds:GRP-098,train,ds_golden_synthetic,ds_intent_v1
+DS-TQ-099,Are Silk Batik Shawl (BRK-015) and Viscose Batik Stole (BRK-012) suitable for corporate VIP gifts?,product_search,rekomendasi_acara,ds:GRP-099,test,ds_golden_synthetic,ds_intent_v1
+DS-TQ-100,What is the lead time for Pre-Order items like Gold-foil Batik Silk Dress (BRK-027)?,purchase_faq,info_pemesanan,ds:GRP-100,test,ds_golden_synthetic,ds_intent_v1
+V1-INT-001,Ada blus batik warna marun?,product_search,product_search,v1:search-marun,train,synthetic,ai_synthetic_v1
+V1-INT-002,Tolong carikan atasan batik bernuansa merah marun.,product_search,product_search,v1:search-marun,train,synthetic,ai_synthetic_v1
+V1-INT-003,Yang warnanya marun ada model apa aja ya?,product_search,product_search,v1:search-marun,train,synthetic,ai_synthetic_v1
+V1-INT-004,Boleh lihat pilihan batik dengan warna merah anggur?,product_search,product_search,v1:search-marun,train,synthetic,ai_synthetic_v1
+V1-INT-005,Aku lagi cari batik marun. Ada rekomendasi?,product_search,product_search,v1:search-marun,train,synthetic,ai_synthetic_v1
+V1-INT-006,Ada batik perempuan yang cocok buat kondangan?,product_search,product_search,v1:search-kondangan,train,synthetic,ai_synthetic_v1
+V1-INT-007,Minta rekomendasi busana batik untuk tamu pernikahan dong.,product_search,product_search,v1:search-kondangan,train,synthetic,ai_synthetic_v1
+V1-INT-008,Batik model apa yang cocok dipakai ke resepsi malam?,product_search,product_search,v1:search-kondangan,train,synthetic,ai_synthetic_v1
+V1-INT-009,Boleh lihat koleksi yang pantas untuk acara nikah?,product_search,product_search,v1:search-kondangan,train,synthetic,ai_synthetic_v1
+V1-INT-010,Aku mau cari baju batik buat datang ke undangan nikah.,product_search,product_search,v1:search-kondangan,train,synthetic,ai_synthetic_v1
+V1-INT-011,Bisa tampilkan blus batik yang tersedia dalam ukuran XL?,product_search,product_search,v1:search-xl,train,synthetic,ai_synthetic_v1
+V1-INT-012,Atasan batik ukuran XL ada pilihan apa saja?,product_search,product_search,v1:search-xl,train,synthetic,ai_synthetic_v1
+V1-INT-013,Lagi cari baju batik perempuan size XL nih.,product_search,product_search,v1:search-xl,train,synthetic,ai_synthetic_v1
+V1-INT-014,Cariin atasan batik yang ada ukuran XL dong.,product_search,product_search,v1:search-xl,train,synthetic,ai_synthetic_v1
+V1-INT-015,Di katalog ada batik wanita yang muat ukuran XL nggak?,product_search,product_search,v1:search-xl,train,synthetic,ai_synthetic_v1
+V1-INT-016,Koleksi kebaya batiknya yang lengan panjang ada apa aja?,product_search,product_search,v1:search-kebaya,train,synthetic,ai_synthetic_v1
+V1-INT-017,Ada kebaya batik lengan panjang buat perempuan?,product_search,product_search,v1:search-kebaya,train,synthetic,ai_synthetic_v1
+V1-INT-018,Boleh rekomendasikan kebaya batik berlengan panjang?,product_search,product_search,v1:search-kebaya,train,synthetic,ai_synthetic_v1
+V1-INT-019,Coba tampilkan model kebaya yang lengannya panjang.,product_search,product_search,v1:search-kebaya,train,synthetic,ai_synthetic_v1
+V1-INT-020,Aku nyari kebaya bermotif batik dengan lengan panjang.,product_search,product_search,v1:search-kebaya,train,synthetic,ai_synthetic_v1
+V1-INT-021,Ada pilihan batik buat kerja di kantor?,product_search,product_search,v1:search-kantor,train,synthetic,ai_synthetic_v1
+V1-INT-022,Tolong carikan baju batik yang cocok untuk rapat formal.,product_search,product_search,v1:search-kantor,train,synthetic,ai_synthetic_v1
+V1-INT-023,Mau lihat atasan batik yang rapi buat kerja.,product_search,product_search,v1:search-kantor,train,synthetic,ai_synthetic_v1
+V1-INT-024,Batik model apa yang pas dipakai untuk acara kantor?,product_search,product_search,v1:search-kantor,train,synthetic,ai_synthetic_v1
+V1-INT-025,Ada rekomendasi batik yang sopan dan cocok buat ngantor?,product_search,product_search,v1:search-kantor,train,synthetic,ai_synthetic_v1
+V1-INT-026,Baju batik di bawah tiga ratus ribu ada apa aja?,product_search,product_search,v1:search-anggaran,train,synthetic,ai_synthetic_v1
+V1-INT-027,Tampilkan produk batik yang harganya maksimal Rp300.000.,product_search,product_search,v1:search-anggaran,train,synthetic,ai_synthetic_v1
+V1-INT-028,Tolong pilihkan atasan batik dengan budget 300 ribu.,product_search,product_search,v1:search-anggaran,train,synthetic,ai_synthetic_v1
+V1-INT-029,Opsi batik wanita tiga ratus ribuan ke bawah ada?,product_search,product_search,v1:search-anggaran,train,synthetic,ai_synthetic_v1
+V1-INT-030,Lagi nyari batik yang masuk anggaran sekitar 300 ribu.,product_search,product_search,v1:search-anggaran,train,synthetic,ai_synthetic_v1
+V1-INT-031,Bisa carikan batik berbahan katun yang adem?,product_search,product_search,v1:search-katun,validation,synthetic,ai_synthetic_v1
+V1-INT-032,Ada rekomendasi atasan batik dari kain katun ringan?,product_search,product_search,v1:search-katun,validation,synthetic,ai_synthetic_v1
+V1-INT-033,Mau lihat koleksi batik berbahan katun.,product_search,product_search,v1:search-katun,validation,synthetic,ai_synthetic_v1
+V1-INT-034,Dari katalog ini mana saja yang terbuat dari katun?,product_search,product_search,v1:search-katun,validation,synthetic,ai_synthetic_v1
+V1-INT-035,Tampilkan blus batik yang bahannya katun dong.,product_search,product_search,v1:search-katun,validation,synthetic,ai_synthetic_v1
+V1-INT-036,Ada batik motif kecil yang cocok buat dipakai santai?,product_search,product_search,v1:search-santai,validation,synthetic,ai_synthetic_v1
+V1-INT-037,Cariin model batik kasual dengan corak minimalis.,product_search,product_search,v1:search-santai,validation,synthetic,ai_synthetic_v1
+V1-INT-038,Boleh lihat batik sehari-hari dengan motif yang sederhana?,product_search,product_search,v1:search-santai,validation,synthetic,ai_synthetic_v1
+V1-INT-039,Apa saja pilihan batik bermotif halus untuk jalan sore?,product_search,product_search,v1:search-santai,validation,synthetic,ai_synthetic_v1
+V1-INT-040,Pengen cari batik yang santai dengan motif kecil-kecil.,product_search,product_search,v1:search-santai,validation,synthetic,ai_synthetic_v1
+V1-INT-041,Ada rekomendasi batik buat kado ulang tahun ibu?,product_search,product_search,v1:search-kado,test,synthetic,ai_synthetic_v1
+V1-INT-042,Tolong pilihkan busana batik yang cocok dijadikan hadiah untuk mama.,product_search,product_search,v1:search-kado,test,synthetic,ai_synthetic_v1
+V1-INT-043,Kalau mau kasih hadiah batik ke ibu pilih yang mana ya?,product_search,product_search,v1:search-kado,test,synthetic,ai_synthetic_v1
+V1-INT-044,Lagi cari batik untuk kado orang tua perempuan.,product_search,product_search,v1:search-kado,test,synthetic,ai_synthetic_v1
+V1-INT-045,Boleh lihat pilihan batik yang cocok buat hadiah ke ibu?,product_search,product_search,v1:search-kado,test,synthetic,ai_synthetic_v1
+V1-INT-046,Ada batik motif senada untuk pasangan?,product_search,product_search,v1:search-pasangan,test,synthetic,ai_synthetic_v1
+V1-INT-047,Tolong carikan dua busana batik yang bisa dipakai serasi berdua.,product_search,product_search,v1:search-pasangan,test,synthetic,ai_synthetic_v1
+V1-INT-048,Koleksi baju batik couple ada model apa aja?,product_search,product_search,v1:search-pasangan,test,synthetic,ai_synthetic_v1
+V1-INT-049,Aku mau cari batik pria dan wanita yang coraknya sepasang.,product_search,product_search,v1:search-pasangan,test,synthetic,ai_synthetic_v1
+V1-INT-050,Bisa tampilkan pilihan batik yang motifnya cocok untuk dipakai berpasangan?,product_search,product_search,v1:search-pasangan,test,synthetic,ai_synthetic_v1
+V1-INT-051,Blus yang sedang saya lihat ini bahannya apa?,product_detail,product_detail,v1:detail-bahan,train,synthetic,ai_synthetic_v1
+V1-INT-052,Atasan pada halaman ini pakai kain jenis apa ya?,product_detail,product_detail,v1:detail-bahan,train,synthetic,ai_synthetic_v1
+V1-INT-053,Bahan baju di foto ini katun atau rayon?,product_detail,product_detail,v1:detail-bahan,train,synthetic,ai_synthetic_v1
+V1-INT-054,Mau tanya jenis kain yang dipakai untuk blus ini.,product_detail,product_detail,v1:detail-bahan,train,synthetic,ai_synthetic_v1
+V1-INT-055,Kebaya ini terbuat dari bahan apa?,product_detail,product_detail,v1:detail-bahan,train,synthetic,ai_synthetic_v1
+V1-INT-056,Berapa lingkar dada ukuran M untuk blus ini?,product_detail,product_detail,v1:detail-ukur-dada,train,synthetic,ai_synthetic_v1
+V1-INT-057,Untuk produk yang ini ukuran M nya lingkar dadanya berapa?,product_detail,product_detail,v1:detail-ukur-dada,train,synthetic,ai_synthetic_v1
+V1-INT-058,Boleh minta ukuran lingkar dada size M pada atasan ini?,product_detail,product_detail,v1:detail-ukur-dada,train,synthetic,ai_synthetic_v1
+V1-INT-059,Dada ukuran M di tabel baju ini berapa sentimeter ya?,product_detail,product_detail,v1:detail-ukur-dada,train,synthetic,ai_synthetic_v1
+V1-INT-060,Mau cek lebar bagian dada blus ini untuk ukuran M.,product_detail,product_detail,v1:detail-ukur-dada,train,synthetic,ai_synthetic_v1
+V1-INT-061,Bagaimana cara mencuci kain batik yang ini?,product_detail,product_detail,v1:detail-cuci,train,synthetic,ai_synthetic_v1
+V1-INT-062,Blus pada halaman ini bisa dicuci pakai mesin nggak?,product_detail,product_detail,v1:detail-cuci,train,synthetic,ai_synthetic_v1
+V1-INT-063,Untuk kebaya ini lebih baik dicuci tangan atau pakai mesin?,product_detail,product_detail,v1:detail-cuci,train,synthetic,ai_synthetic_v1
+V1-INT-064,Ada petunjuk cuci khusus untuk baju yang saya buka ini?,product_detail,product_detail,v1:detail-cuci,train,synthetic,ai_synthetic_v1
+V1-INT-065,Kalau batik ini kena noda cara cucinya gimana?,product_detail,product_detail,v1:detail-cuci,train,synthetic,ai_synthetic_v1
+V1-INT-066,Apa nama motif batik di blus ini?,product_detail,product_detail,v1:detail-motif,train,synthetic,ai_synthetic_v1
+V1-INT-067,Kain pada foto produk ini coraknya disebut apa ya?,product_detail,product_detail,v1:detail-motif,train,synthetic,ai_synthetic_v1
+V1-INT-068,Untuk baju yang ini apakah motifnya parang?,product_detail,product_detail,v1:detail-motif,train,synthetic,ai_synthetic_v1
+V1-INT-069,Batik yang sedang saya buka ini termasuk motif apa?,product_detail,product_detail,v1:detail-motif,train,synthetic,ai_synthetic_v1
+V1-INT-070,Boleh tahu nama corak pada kebaya ini?,product_detail,product_detail,v1:detail-motif,train,synthetic,ai_synthetic_v1
+V1-INT-071,Produk yang ini dapat atasan dan bawahan sekaligus?,product_detail,product_detail,v1:detail-set,train,synthetic,ai_synthetic_v1
+V1-INT-072,Kebaya pada foto ini dijual satu set dengan kainnya?,product_detail,product_detail,v1:detail-set,train,synthetic,ai_synthetic_v1
+V1-INT-073,Bawahan yang ada di gambar termasuk dalam paket blus ini nggak?,product_detail,product_detail,v1:detail-set,train,synthetic,ai_synthetic_v1
+V1-INT-074,Kalau pesan item ini isinya lengkap seperti di foto atau hanya atasannya?,product_detail,product_detail,v1:detail-set,train,synthetic,ai_synthetic_v1
+V1-INT-075,Set batik ini terdiri dari pakaian apa saja?,product_detail,product_detail,v1:detail-set,train,synthetic,ai_synthetic_v1
+V1-INT-076,Berapa panjang lengan untuk kemeja batik ini?,product_detail,product_detail,v1:detail-panjang-lengan,train,synthetic,ai_synthetic_v1
+V1-INT-077,Lengan blus yang ini panjangnya sampai siku atau ke pergelangan?,product_detail,product_detail,v1:detail-panjang-lengan,train,synthetic,ai_synthetic_v1
+V1-INT-078,Boleh lihat ukuran panjang lengan kebaya yang ini?,product_detail,product_detail,v1:detail-panjang-lengan,train,synthetic,ai_synthetic_v1
+V1-INT-079,Untuk atasan di halaman ini ada info panjang lengannya?,product_detail,product_detail,v1:detail-panjang-lengan,train,synthetic,ai_synthetic_v1
+V1-INT-080,Mau ukur lengan dulu. Lengan baju ini berapa cm ya?,product_detail,product_detail,v1:detail-panjang-lengan,train,synthetic,ai_synthetic_v1
+V1-INT-081,Harga blus yang sedang saya lihat ini berapa?,product_detail,product_detail,v1:detail-harga,validation,synthetic,ai_synthetic_v1
+V1-INT-082,Untuk kebaya pada halaman ini kena berapa rupiah?,product_detail,product_detail,v1:detail-harga,validation,synthetic,ai_synthetic_v1
+V1-INT-083,Boleh tahu berapa harga satuan kain ini?,product_detail,product_detail,v1:detail-harga,validation,synthetic,ai_synthetic_v1
+V1-INT-084,Berapa nominal yang tertera untuk batik yang ini?,product_detail,product_detail,v1:detail-harga,validation,synthetic,ai_synthetic_v1
+V1-INT-085,Kalau beli satu atasan yang di foto ini harganya berapa ya?,product_detail,product_detail,v1:detail-harga,validation,synthetic,ai_synthetic_v1
+V1-INT-086,Warna asli batik ini seperti di foto atau lebih gelap?,product_detail,product_detail,v1:detail-warna-foto,validation,synthetic,ai_synthetic_v1
+V1-INT-087,Blus pada gambar ini warna aslinya biru tua atau hitam?,product_detail,product_detail,v1:detail-warna-foto,validation,synthetic,ai_synthetic_v1
+V1-INT-088,Mau memastikan warna kebaya yang ini. Di foto kelihatannya agak kehijauan.,product_detail,product_detail,v1:detail-warna-foto,validation,synthetic,ai_synthetic_v1
+V1-INT-089,Warna produk yang sedang saya buka sama seperti gambar katalog?,product_detail,product_detail,v1:detail-warna-foto,validation,synthetic,ai_synthetic_v1
+V1-INT-090,Secara langsung warna kain ini mendekati gambar pertama atau kedua?,product_detail,product_detail,v1:detail-warna-foto,validation,synthetic,ai_synthetic_v1
+V1-INT-091,Stok ukuran L untuk blus ini masih ada?,product_detail,product_detail,v1:detail-stok,test,synthetic,ai_synthetic_v1
+V1-INT-092,Kemeja yang sedang saya lihat tersedia dalam ukuran L nggak?,product_detail,product_detail,v1:detail-stok,test,synthetic,ai_synthetic_v1
+V1-INT-093,Boleh cek ketersediaan size L pada produk yang ini?,product_detail,product_detail,v1:detail-stok,test,synthetic,ai_synthetic_v1
+V1-INT-094,Untuk kebaya di halaman ini apakah ukuran L sudah habis?,product_detail,product_detail,v1:detail-stok,test,synthetic,ai_synthetic_v1
+V1-INT-095,Yang ini masih bisa dipesan size L kah?,product_detail,product_detail,v1:detail-stok,test,synthetic,ai_synthetic_v1
+V1-INT-096,Batik pada halaman ini nyaman dipakai lama di luar ruangan?,product_detail,product_detail,v1:detail-nyaman,test,synthetic,ai_synthetic_v1
+V1-INT-097,Apakah kain blus ini terasa gerah kalau dipakai siang hari?,product_detail,product_detail,v1:detail-nyaman,test,synthetic,ai_synthetic_v1
+V1-INT-098,Untuk acara outdoor siang apakah kebaya yang ini cukup adem?,product_detail,product_detail,v1:detail-nyaman,test,synthetic,ai_synthetic_v1
+V1-INT-099,Baju yang itu enak dipakai seharian di cuaca panas nggak?,product_detail,product_detail,v1:detail-nyaman,test,synthetic,ai_synthetic_v1
+V1-INT-100,Kalau panas-panasan pakai atasan ini kira-kira bahannya nyaman?,product_detail,product_detail,v1:detail-nyaman,test,synthetic,ai_synthetic_v1
+V1-INT-101,Gimana langkah checkout di website ini?,purchase_faq,purchase_faq,v1:faq-checkout,train,synthetic,ai_synthetic_v1
+V1-INT-102,Setelah masukin batik ke keranjang cara buat pesanan gimana?,purchase_faq,purchase_faq,v1:faq-checkout,train,synthetic,ai_synthetic_v1
+V1-INT-103,Kalau baru pertama beli di sini mulai checkout dari mana?,purchase_faq,purchase_faq,v1:faq-checkout,train,synthetic,ai_synthetic_v1
+V1-INT-104,Boleh jelaskan cara pesan produk lewat toko online ini?,purchase_faq,purchase_faq,v1:faq-checkout,train,synthetic,ai_synthetic_v1
+V1-INT-105,Dari keranjang sampai pesanan dibuat urutannya bagaimana?,purchase_faq,purchase_faq,v1:faq-checkout,train,synthetic,ai_synthetic_v1
+V1-INT-106,Pembayarannya bisa pakai transfer bank?,purchase_faq,purchase_faq,v1:faq-bayar,train,synthetic,ai_synthetic_v1
+V1-INT-107,Apa saja metode bayar yang tersedia saat pesan batik?,purchase_faq,purchase_faq,v1:faq-bayar,train,synthetic,ai_synthetic_v1
+V1-INT-108,Toko ini menerima pembayaran melalui dompet digital nggak?,purchase_faq,purchase_faq,v1:faq-bayar,train,synthetic,ai_synthetic_v1
+V1-INT-109,Kalau checkout bisa pilih cara bayar apa aja?,purchase_faq,purchase_faq,v1:faq-bayar,train,synthetic,ai_synthetic_v1
+V1-INT-110,Bolehkah bayar pesanan lewat kartu debit?,purchase_faq,purchase_faq,v1:faq-bayar,train,synthetic,ai_synthetic_v1
+V1-INT-111,Kalau kirim pesanan ke Bandung ongkirnya dihitung bagaimana?,purchase_faq,purchase_faq,v1:faq-ongkir,train,synthetic,ai_synthetic_v1
+V1-INT-112,Di mana bisa cek biaya kirim sebelum pesan?,purchase_faq,purchase_faq,v1:faq-ongkir,train,synthetic,ai_synthetic_v1
+V1-INT-113,Ada batas wilayah untuk pengiriman paket dari toko ini?,purchase_faq,purchase_faq,v1:faq-ongkir,train,synthetic,ai_synthetic_v1
+V1-INT-114,Bisa cek dulu ongkos pengiriman ke luar Jawa?,purchase_faq,purchase_faq,v1:faq-ongkir,train,synthetic,ai_synthetic_v1
+V1-INT-115,Ongkir biasanya ditentukan dari alamat atau jumlah barang?,purchase_faq,purchase_faq,v1:faq-ongkir,train,synthetic,ai_synthetic_v1
+V1-INT-116,Kalau baju yang dikirim kebesaran boleh tukar ukuran?,purchase_faq,purchase_faq,v1:faq-retur,train,synthetic,ai_synthetic_v1
+V1-INT-117,Apa syarat pengembalian barang dari toko ini?,purchase_faq,purchase_faq,v1:faq-retur,train,synthetic,ai_synthetic_v1
+V1-INT-118,Cara mengajukan penukaran pesanan batik bagaimana?,purchase_faq,purchase_faq,v1:faq-retur,train,synthetic,ai_synthetic_v1
+V1-INT-119,Apakah saya bisa retur jika produk yang datang cacat?,purchase_faq,purchase_faq,v1:faq-retur,train,synthetic,ai_synthetic_v1
+V1-INT-120,Setelah paket diterima ada batas waktu untuk minta penukaran?,purchase_faq,purchase_faq,v1:faq-retur,train,synthetic,ai_synthetic_v1
+V1-INT-121,Kalau salah memasukkan alamat pesanan bisa diubah?,purchase_faq,purchase_faq,v1:faq-ubah,train,synthetic,ai_synthetic_v1
+V1-INT-122,Bagaimana cara memperbaiki nomor telepon pada pesanan yang sudah dibuat?,purchase_faq,purchase_faq,v1:faq-ubah,train,synthetic,ai_synthetic_v1
+V1-INT-123,Bisakah mengganti alamat tujuan sebelum paket dikirim?,purchase_faq,purchase_faq,v1:faq-ubah,train,synthetic,ai_synthetic_v1
+V1-INT-124,Setelah checkout masih bisa revisi data penerima pesanan nggak?,purchase_faq,purchase_faq,v1:faq-ubah,train,synthetic,ai_synthetic_v1
+V1-INT-125,Tadi salah tulis alamat saat pesan. Cara editnya gimana ya?,purchase_faq,purchase_faq,v1:faq-ubah,train,synthetic,ai_synthetic_v1
+V1-INT-126,Bisa beli lewat website lalu ambil barang sendiri di toko?,purchase_faq,purchase_faq,v1:faq-ambil,train,synthetic,ai_synthetic_v1
+V1-INT-127,Kalau nggak mau dikirim apakah pesanan batik bisa diambil di counter?,purchase_faq,purchase_faq,v1:faq-ambil,train,synthetic,ai_synthetic_v1
+V1-INT-128,Ada opsi ambil langsung untuk barang yang dipesan online?,purchase_faq,purchase_faq,v1:faq-ambil,train,synthetic,ai_synthetic_v1
+V1-INT-129,Bagaimana prosedur mengambil pesanan online di gerai?,purchase_faq,purchase_faq,v1:faq-ambil,train,synthetic,ai_synthetic_v1
+V1-INT-130,Apakah toko menyediakan cara pesan online terus ambil di lokasi?,purchase_faq,purchase_faq,v1:faq-ambil,train,synthetic,ai_synthetic_v1
+V1-INT-131,Di mana lihat nomor resi setelah pesanan dikirim?,purchase_faq,purchase_faq,v1:faq-lacak,validation,synthetic,ai_synthetic_v1
+V1-INT-132,Gimana cara melacak paket batik saya?,purchase_faq,purchase_faq,v1:faq-lacak,validation,synthetic,ai_synthetic_v1
+V1-INT-133,Saya sudah pesan. Bisa cek tahapan pengirimannya lewat mana?,purchase_faq,purchase_faq,v1:faq-lacak,validation,synthetic,ai_synthetic_v1
+V1-INT-134,Nomor pelacakan pesanan biasanya muncul di mana ya?,purchase_faq,purchase_faq,v1:faq-lacak,validation,synthetic,ai_synthetic_v1
+V1-INT-135,Kalau paket sudah dikirim bagaimana cara tahu posisi paketnya?,purchase_faq,purchase_faq,v1:faq-lacak,validation,synthetic,ai_synthetic_v1
+V1-INT-136,Kalau punya kode promo dimasukkannya di bagian mana?,purchase_faq,purchase_faq,v1:faq-voucher,validation,synthetic,ai_synthetic_v1
+V1-INT-137,Di mana tempat memasukkan voucher saat checkout?,purchase_faq,purchase_faq,v1:faq-voucher,validation,synthetic,ai_synthetic_v1
+V1-INT-138,Bagaimana cara menggunakan kupon untuk belanja online di sini?,purchase_faq,purchase_faq,v1:faq-voucher,validation,synthetic,ai_synthetic_v1
+V1-INT-139,Kenapa kode voucher saya tidak bisa dipakai saat memesan?,purchase_faq,purchase_faq,v1:faq-voucher,validation,synthetic,ai_synthetic_v1
+V1-INT-140,Ada ketentuan pemakaian kode potongan untuk pesanan online?,purchase_faq,purchase_faq,v1:faq-voucher,validation,synthetic,ai_synthetic_v1
+V1-INT-141,Setelah membeli saya bisa minta bukti transaksi di mana?,purchase_faq,purchase_faq,v1:faq-bukti,test,synthetic,ai_synthetic_v1
+V1-INT-142,Bagaimana cara mendapatkan nota untuk pesanan batik saya?,purchase_faq,purchase_faq,v1:faq-bukti,test,synthetic,ai_synthetic_v1
+V1-INT-143,Apakah ada invoice setelah pesanan selesai dibuat?,purchase_faq,purchase_faq,v1:faq-bukti,test,synthetic,ai_synthetic_v1
+V1-INT-144,Kalau butuh kwitansi pembelian harus menghubungi siapa?,purchase_faq,purchase_faq,v1:faq-bukti,test,synthetic,ai_synthetic_v1
+V1-INT-145,Bukti pembayaran dari toko dikirim lewat mana ya?,purchase_faq,purchase_faq,v1:faq-bukti,test,synthetic,ai_synthetic_v1
+V1-INT-146,Harus punya akun dulu untuk pesan batik di website ini?,purchase_faq,purchase_faq,v1:faq-akun,test,synthetic,ai_synthetic_v1
+V1-INT-147,Apakah bisa checkout sebagai tamu tanpa mendaftar?,purchase_faq,purchase_faq,v1:faq-akun,test,synthetic,ai_synthetic_v1
+V1-INT-148,Kalau belum daftar apa tetap bisa membuat pesanan?,purchase_faq,purchase_faq,v1:faq-akun,test,synthetic,ai_synthetic_v1
+V1-INT-149,Saya belum login. Apa boleh lanjut ke checkout?,purchase_faq,purchase_faq,v1:faq-akun,test,synthetic,ai_synthetic_v1
+V1-INT-150,Apakah membuat akun pelanggan wajib untuk belanja online?,purchase_faq,purchase_faq,v1:faq-akun,test,synthetic,ai_synthetic_v1
+V1-INT-151,Berapa tiket kereta ke Bandung hari ini?,out_of_scope,out_of_scope,v1:oos-kereta,train,synthetic,ai_synthetic_v1
+V1-INT-152,Boleh cek jadwal kereta pagi dari Jakarta ke Bandung?,out_of_scope,out_of_scope,v1:oos-kereta,train,synthetic,ai_synthetic_v1
+V1-INT-153,Kereta terakhir tujuan Bandung berangkat jam berapa?,out_of_scope,out_of_scope,v1:oos-kereta,train,synthetic,ai_synthetic_v1
+V1-INT-154,Ada rekomendasi kereta murah buat ke Bandung?,out_of_scope,out_of_scope,v1:oos-kereta,train,synthetic,ai_synthetic_v1
+V1-INT-155,Stasiun mana yang melayani kereta ke Bandung?,out_of_scope,out_of_scope,v1:oos-kereta,train,synthetic,ai_synthetic_v1
+V1-INT-156,Bogor sore ini kira-kira hujan nggak?,out_of_scope,out_of_scope,v1:oos-cuaca,train,synthetic,ai_synthetic_v1
+V1-INT-157,Bagaimana prakiraan cuaca Bogor nanti sore?,out_of_scope,out_of_scope,v1:oos-cuaca,train,synthetic,ai_synthetic_v1
+V1-INT-158,Perlu bawa payung kalau ke Bogor sore ini?,out_of_scope,out_of_scope,v1:oos-cuaca,train,synthetic,ai_synthetic_v1
+V1-INT-159,Cuaca di Bogor mendung atau cerah menjelang sore?,out_of_scope,out_of_scope,v1:oos-cuaca,train,synthetic,ai_synthetic_v1
+V1-INT-160,Coba cek kemungkinan hujan sore ini di Bogor.,out_of_scope,out_of_scope,v1:oos-cuaca,train,synthetic,ai_synthetic_v1
+V1-INT-161,Bagaimana cara masak nasi goreng yang sederhana?,out_of_scope,out_of_scope,v1:oos-resep,train,synthetic,ai_synthetic_v1
+V1-INT-162,Ada resep nasi goreng rumahan buat satu orang?,out_of_scope,out_of_scope,v1:oos-resep,train,synthetic,ai_synthetic_v1
+V1-INT-163,Bumbu apa saja untuk bikin nasi goreng?,out_of_scope,out_of_scope,v1:oos-resep,train,synthetic,ai_synthetic_v1
+V1-INT-164,Boleh jelaskan langkah memasak nasi goreng?,out_of_scope,out_of_scope,v1:oos-resep,train,synthetic,ai_synthetic_v1
+V1-INT-165,Mau bikin nasi goreng. Bahan dasarnya apa aja?,out_of_scope,out_of_scope,v1:oos-resep,train,synthetic,ai_synthetic_v1
+V1-INT-166,Siapa yang menang pertandingan sepak bola tadi malam?,out_of_scope,out_of_scope,v1:oos-skor,train,synthetic,ai_synthetic_v1
+V1-INT-167,Berapa skor akhir pertandingan bola semalam?,out_of_scope,out_of_scope,v1:oos-skor,train,synthetic,ai_synthetic_v1
+V1-INT-168,Hasil laga sepak bola yang tadi itu apa ya?,out_of_scope,out_of_scope,v1:oos-skor,train,synthetic,ai_synthetic_v1
+V1-INT-169,Boleh cek klub mana yang menang di pertandingan semalam?,out_of_scope,out_of_scope,v1:oos-skor,train,synthetic,ai_synthetic_v1
+V1-INT-170,Ada hasil skor bola tadi malam?,out_of_scope,out_of_scope,v1:oos-skor,train,synthetic,ai_synthetic_v1
+V1-INT-171,Kenapa HP saya nggak mau tersambung ke Wi-Fi?,out_of_scope,out_of_scope,v1:oos-wifi,train,synthetic,ai_synthetic_v1
+V1-INT-172,Bagaimana memperbaiki koneksi Wi-Fi di ponsel?,out_of_scope,out_of_scope,v1:oos-wifi,train,synthetic,ai_synthetic_v1
+V1-INT-173,Ponsel saya tidak bisa masuk jaringan nirkabel. Caranya gimana?,out_of_scope,out_of_scope,v1:oos-wifi,train,synthetic,ai_synthetic_v1
+V1-INT-174,Wifi di HP putus terus. Apa yang bisa saya cek?,out_of_scope,out_of_scope,v1:oos-wifi,train,synthetic,ai_synthetic_v1
+V1-INT-175,Mau sambung HP ke Wi-Fi rumah tapi selalu gagal.,out_of_scope,out_of_scope,v1:oos-wifi,train,synthetic,ai_synthetic_v1
+V1-INT-176,Bagaimana cara memperpanjang SIM yang hampir habis?,out_of_scope,out_of_scope,v1:oos-sim,train,synthetic,ai_synthetic_v1
+V1-INT-177,Syarat perpanjangan SIM A apa saja?,out_of_scope,out_of_scope,v1:oos-sim,train,synthetic,ai_synthetic_v1
+V1-INT-178,Kalau mau perbarui SIM datangnya ke mana?,out_of_scope,out_of_scope,v1:oos-sim,train,synthetic,ai_synthetic_v1
+V1-INT-179,Bisakah memperpanjang SIM secara online?,out_of_scope,out_of_scope,v1:oos-sim,train,synthetic,ai_synthetic_v1
+V1-INT-180,Berapa biaya perpanjangan surat izin mengemudi?,out_of_scope,out_of_scope,v1:oos-sim,train,synthetic,ai_synthetic_v1
+V1-INT-181,Apa perbedaan bunga tabungan dengan bunga deposito?,out_of_scope,out_of_scope,v1:oos-tabungan,validation,synthetic,ai_synthetic_v1
+V1-INT-182,Bisa jelaskan bedanya imbal hasil deposito dan bunga tabungan biasa?,out_of_scope,out_of_scope,v1:oos-tabungan,validation,synthetic,ai_synthetic_v1
+V1-INT-183,Mengapa bunga rekening tabungan biasanya berbeda dari deposito?,out_of_scope,out_of_scope,v1:oos-tabungan,validation,synthetic,ai_synthetic_v1
+V1-INT-184,Kalau dibandingkan dengan deposito cara menghitung bunga tabungan bagaimana?,out_of_scope,out_of_scope,v1:oos-tabungan,validation,synthetic,ai_synthetic_v1
+V1-INT-185,Deposito dan tabungan punya sistem bunga yang sama nggak?,out_of_scope,out_of_scope,v1:oos-tabungan,validation,synthetic,ai_synthetic_v1
+V1-INT-186,Bagaimana cara mencari luas segitiga?,out_of_scope,out_of_scope,v1:oos-segitiga,validation,synthetic,ai_synthetic_v1
+V1-INT-187,Apa rumus luas bangun segitiga?,out_of_scope,out_of_scope,v1:oos-segitiga,validation,synthetic,ai_synthetic_v1
+V1-INT-188,Jika alas segitiga 10 cm dan tingginya 4 cm berapa luasnya?,out_of_scope,out_of_scope,v1:oos-segitiga,validation,synthetic,ai_synthetic_v1
+V1-INT-189,Aku perlu contoh menghitung luas segitiga untuk tugas matematika.,out_of_scope,out_of_scope,v1:oos-segitiga,validation,synthetic,ai_synthetic_v1
+V1-INT-190,Gimana menghitung luas segitiga dari alas dan tinggi?,out_of_scope,out_of_scope,v1:oos-segitiga,validation,synthetic,ai_synthetic_v1
+V1-INT-191,Gimana cara memulai latihan jogging untuk pemula?,out_of_scope,out_of_scope,v1:oos-jogging,test,synthetic,ai_synthetic_v1
+V1-INT-192,Boleh buatkan jadwal lari santai untuk orang yang baru mulai?,out_of_scope,out_of_scope,v1:oos-jogging,test,synthetic,ai_synthetic_v1
+V1-INT-193,Pemula sebaiknya jogging berapa kali seminggu?,out_of_scope,out_of_scope,v1:oos-jogging,test,synthetic,ai_synthetic_v1
+V1-INT-194,Mau mulai rutin lari pagi. Mulai dari durasi berapa ya?,out_of_scope,out_of_scope,v1:oos-jogging,test,synthetic,ai_synthetic_v1
+V1-INT-195,Ada tips latihan jogging secara bertahap bagi pemula?,out_of_scope,out_of_scope,v1:oos-jogging,test,synthetic,ai_synthetic_v1
+V1-INT-196,Ada rekomendasi tempat wisata alam di sekitar Malang?,out_of_scope,out_of_scope,v1:oos-wisata,test,synthetic,ai_synthetic_v1
+V1-INT-197,Mau liburan ke Malang. Destinasi alam yang menarik apa aja?,out_of_scope,out_of_scope,v1:oos-wisata,test,synthetic,ai_synthetic_v1
+V1-INT-198,Bisa carikan lokasi wisata alam untuk akhir pekan dekat Malang?,out_of_scope,out_of_scope,v1:oos-wisata,test,synthetic,ai_synthetic_v1
+V1-INT-199,Boleh rekomendasikan tempat jalan-jalan dekat Malang dengan pemandangan alam?,out_of_scope,out_of_scope,v1:oos-wisata,test,synthetic,ai_synthetic_v1
+V1-INT-200,Kalau punya sehari di Malang wisata alam mana yang bisa dikunjungi?,out_of_scope,out_of_scope,v1:oos-wisata,test,synthetic,ai_synthetic_v1
+AUG-001,min ada dress batik sutra yg ready stock buat kondangan ga?,product_search,product_search,aug:aug-search-slang-1,train,augmented,ai_aug_v2
+AUG-002,kak cariin outer batik warna biru ato navy bwt ngantor dong,product_search,product_search,aug:aug-search-slang-2,train,augmented,ai_aug_v2
+AUG-003,syal batik yg bahannya silk ato katun dibawah 1 juta ada apa aja?,product_search,product_search,aug:aug-search-slang-3,train,augmented,ai_aug_v2
+AUG-004,rekomen baju batik cewek buat acara gala dinner dong min,product_search,product_search,aug:aug-search-slang-4,train,augmented,ai_aug_v2
+AUG-005,ada setelan kebaya janggan koleksi ifw 2026 yg warna hijau ga?,product_search,product_search,aug:aug-search-slang-5,train,augmented,ai_aug_v2
+AUG-006,kemeja batik cowok yg adem buat kerja kantoran ada pilihan apa?,product_search,product_search,aug:aug-search-slang-6,train,augmented,ai_aug_v2
+AUG-007,koleksi kain batik lembaran yg cocok bwt seragam keluarga apa aja ya?,product_search,product_search,aug:aug-search-slang-7,train,augmented,ai_aug_v2
+AUG-008,blouse batik encim ato atasan katun yg ready ada gak kak?,product_search,product_search,aug:aug-search-slang-8,train,augmented,ai_aug_v2
+AUG-009,cari selendang sutra yg bagus buat hadiah vip kantor dong,product_search,product_search,aug:aug-search-slang-9,train,augmented,ai_aug_v2
+AUG-010,pilihan baju batik motif sogan buat acara formal wanita apa saja?,product_search,product_search,aug:aug-search-slang-10,train,augmented,ai_aug_v2
+AUG-011,Which silk batik dresses or gowns do you recommend for a formal gala dinner?,product_search,product_search,aug:aug-search-en-1,train,augmented,ai_aug_v2
+AUG-012,Do you have any ready stock cotton batik blouses or outer sets under 3 million?,product_search,product_search,aug:aug-search-en-2,train,augmented,ai_aug_v2
+AUG-013,Show me women's batik shawls and stoles suitable for corporate gifts.,product_search,product_search,aug:aug-search-en-3,train,augmented,ai_aug_v2
+AUG-014,What casual batik outfits from Indonesia Fashion Week 2026 are available?,product_search,product_search,aug:aug-search-en-4,train,augmented,ai_aug_v2
+AUG-015,Can you recommend a smart-casual batik blazer set for office meetings?,product_search,product_search,aug:aug-search-en-5,train,augmented,ai_aug_v2
+AUG-016,Which blue or navy batik outer pieces do you have in the catalog?,product_search,product_search,aug:aug-search-en-6,train,augmented,ai_aug_v2
+AUG-017,Are there any natural-dyed men's cotton batik shirts in your collection?,product_search,product_search,aug:aug-search-en-7,train,augmented,ai_aug_v2
+AUG-018,What traditional kebaya and sarong sets are suitable for a wedding reception?,product_search,product_search,aug:aug-search-en-8,train,augmented,ai_aug_v2
+AUG-019,"Looking for a lightweight viscose or bamboo silk scarf, what options do you have?",product_search,product_search,aug:aug-search-en-9,train,augmented,ai_aug_v2
+AUG-020,Which batik items feature gold foil accents in the Women's collection?,product_search,product_search,aug:aug-search-en-10,train,augmented,ai_aug_v2
+AUG-021,Koleksi batik wanita bernuansa monokrom hitam putih ada pilihan model apa saja?,product_search,product_search,aug:aug-search-id-1,train,augmented,ai_aug_v2
+AUG-022,Rekomendasi busana batik premium untuk menghadiri acara kenegaraan atau resepsi.,product_search,product_search,aug:aug-search-id-2,train,augmented,ai_aug_v2
+AUG-023,Ada pilihan long outer batik yang cocok dipadukan untuk acara arisan santai?,product_search,product_search,aug:aug-search-id-3,train,augmented,ai_aug_v2
+AUG-024,Produk syal atau stole batik apa yang paling cocok untuk cendera mata resmi?,product_search,product_search,aug:aug-search-id-4,train,augmented,ai_aug_v2
+AUG-025,Tampilkan pilihan batik berbahan sutra crepe yang tersedia di katalog.,product_search,product_search,aug:aug-search-id-5,train,augmented,ai_aug_v2
+AUG-026,klo ld 100 cm buat cewek msk uk M ato L ya min?,product_detail,product_detail,aug:aug-detail-slang-1,train,augmented,ai_aug_v2
+AUG-027,baju batik sutra cara nyucinya hrs dry clean ya kak?,product_detail,product_detail,aug:aug-detail-slang-2,train,augmented,ai_aug_v2
+AUG-028,outer blazer sogan yg itu bhnnya sutra ato katun ya? pake furing ga?,product_detail,product_detail,aug:aug-detail-slang-3,train,augmented,ai_aug_v2
+AUG-029,klo cowok ld 116 cm sm lebar bahu 47 pake size apa min?,product_detail,product_detail,aug:aug-detail-slang-4,train,augmented,ai_aug_v2
+AUG-030,bedanya bahan silk biasa sm silk crepe dan bamboo silk apa sih kak?,product_detail,product_detail,aug:aug-detail-slang-5,train,augmented,ai_aug_v2
+AUG-031,batik pewarna alami pas dicuci pertama kali luntur gak min?,product_detail,product_detail,aug:aug-detail-slang-6,train,augmented,ai_aug_v2
+AUG-032,ukuran panjang lebar shawl sama scarf brp cm ya?,product_detail,product_detail,aug:aug-detail-slang-7,train,augmented,ai_aug_v2
+AUG-033,klo beli uk L trs kegedean bs tuker size ga kak?,product_detail,product_detail,aug:aug-detail-slang-8,train,augmented,ai_aug_v2
+AUG-034,cara nyetrika sm nyimpen kebaya brokat biar awet gmn ya?,product_detail,product_detail,aug:aug-detail-slang-9,train,augmented,ai_aug_v2
+AUG-035,detail warna sm bahan produk BRK-004 apa aja min?,product_detail,product_detail,aug:aug-detail-slang-10,train,augmented,ai_aug_v2
+AUG-036,What is the chest size and shoulder width for Women's size M on the size chart?,product_detail,product_detail,aug:aug-detail-en-1,train,augmented,ai_aug_v2
+AUG-037,Does the Silk Batik Dress come with an inner lining so it is not see-through?,product_detail,product_detail,aug:aug-detail-en-2,train,augmented,ai_aug_v2
+AUG-038,"What is the difference between Silk, Silk Crepe, and Bamboo Silk fabrics?",product_detail,product_detail,aug:aug-detail-en-3,train,augmented,ai_aug_v2
+AUG-039,How should I wash and iron cotton or viscose batik garments at home?,product_detail,product_detail,aug:aug-detail-en-4,train,augmented,ai_aug_v2
+AUG-040,Will natural-dyed batik colors fade during the first wash?,product_detail,product_detail,aug:aug-detail-en-5,train,augmented,ai_aug_v2
+AUG-041,What are the exact dimensions of the Silk Batik Shawl and Stole?,product_detail,product_detail,aug:aug-detail-en-6,train,augmented,ai_aug_v2
+AUG-042,Can I exchange the size if a ready-stock blouse does not fit well?,product_detail,product_detail,aug:aug-detail-en-7,train,augmented,ai_aug_v2
+AUG-043,How do I store silk batik gowns and lace kebaya long-term in a wardrobe?,product_detail,product_detail,aug:aug-detail-en-8,train,augmented,ai_aug_v2
+AUG-044,What fabric and color details does Green Hibiscus Outer & Skirt Set have?,product_detail,product_detail,aug:aug-detail-en-9,train,augmented,ai_aug_v2
+AUG-045,Which sizes are available for Men's shirts and what is the chest measurement for XL?,product_detail,product_detail,aug:aug-detail-en-10,train,augmented,ai_aug_v2
+AUG-046,min cara pesen lewat website gmn ya? hrs bikin akun dulu ga?,purchase_faq,purchase_faq,aug:aug-faq-slang-1,train,augmented,ai_aug_v2
+AUG-047,estimasi pengerjaan barang pre-order brp hari kerja kak?,purchase_faq,purchase_faq,aug:aug-faq-slang-2,train,augmented,ai_aug_v2
+AUG-048,hrg di katalog udh termasuk ongkir blm min?,purchase_faq,purchase_faq,aug:aug-faq-slang-3,train,augmented,ai_aug_v2
+AUG-049,"bayarnya bs pake transfer bank, kartu kredit, ato qris ga?",purchase_faq,purchase_faq,aug:aug-faq-slang-4,train,augmented,ai_aug_v2
+AUG-050,kirim paket pake ekspedisi apa ya? bs kirim ke malaysia ato singapura?,purchase_faq,purchase_faq,aug:aug-faq-slang-5,train,augmented,ai_aug_v2
+AUG-051,kenapa ada produk yg tulisannya Pre-Order dan ga ada hrgnya min?,purchase_faq,purchase_faq,aug:aug-faq-slang-6,train,augmented,ai_aug_v2
+AUG-052,kisaran hrg produk batik riana kesuma dr brp smpe brp ya?,purchase_faq,purchase_faq,aug:aug-faq-slang-7,train,augmented,ai_aug_v2
+AUG-053,jam operasional cs batik riana kesuma hari apa sm jam brp aja?,purchase_faq,purchase_faq,aug:aug-faq-slang-8,train,augmented,ai_aug_v2
+AUG-054,bs pesen seragam batik buat keluarga ato perusahaan ga kak?,purchase_faq,purchase_faq,aug:aug-faq-slang-9,train,augmented,ai_aug_v2
+AUG-055,knp produk yg namanya sama hrgnya bs beda ato berbentuk rentang harga?,purchase_faq,purchase_faq,aug:aug-faq-slang-10,train,augmented,ai_aug_v2
+AUG-056,min syal batik yg paling terjangkau hrgnya mulai dr brp?,purchase_faq,purchase_faq,aug:aug-faq-slang-11,train,augmented,ai_aug_v2
+AUG-057,klo order barang PO bayar DP dulu brp persen ya kak?,purchase_faq,purchase_faq,aug:aug-faq-slang-12,train,augmented,ai_aug_v2
+AUG-058,How do I place an order on the Batik Riana Kesuma website?,purchase_faq,purchase_faq,aug:aug-faq-en-1,train,augmented,ai_aug_v2
+AUG-059,How many working days does it take to process a Pre-Order item?,purchase_faq,purchase_faq,aug:aug-faq-en-2,train,augmented,ai_aug_v2
+AUG-060,What payment methods are accepted for online orders and Pre-Orders?,purchase_faq,purchase_faq,aug:aug-faq-en-3,train,augmented,ai_aug_v2
+AUG-061,Are catalog prices inclusive of shipping fees or billed separately?,purchase_faq,purchase_faq,aug:aug-faq-en-4,train,augmented,ai_aug_v2
+AUG-062,Which domestic and international shipping couriers do you use?,purchase_faq,purchase_faq,aug:aug-faq-en-5,train,augmented,ai_aug_v2
+AUG-063,Do you accept bulk corporate uniform or family set orders?,purchase_faq,purchase_faq,aug:aug-faq-en-6,train,augmented,ai_aug_v2
+AUG-064,What are your customer service operating hours and working days?,purchase_faq,purchase_faq,aug:aug-faq-en-7,train,augmented,ai_aug_v2
+AUG-065,Why do some products show Pre-Order or Contact Us instead of a fixed price?,purchase_faq,purchase_faq,aug:aug-faq-en-8,train,augmented,ai_aug_v2
+AUG-066,"What is the general price range across shawls, shirts, and ready-to-wear sets?",purchase_faq,purchase_faq,aug:aug-faq-en-9,train,augmented,ai_aug_v2
+AUG-067,Why do items with the same product name sometimes have different prices or a price range?,purchase_faq,purchase_faq,aug:aug-faq-en-10,train,augmented,ai_aug_v2
+AUG-068,Bagaimana alur pemesanan produk Pre-Order dan konfirmasi pembayarannya?,purchase_faq,purchase_faq,aug:aug-faq-id-1,train,augmented,ai_aug_v2
+AUG-069,Apakah tersedia layanan pengiriman ekspres ke luar pulau Jawa maupun luar negeri?,purchase_faq,purchase_faq,aug:aug-faq-id-2,train,augmented,ai_aug_v2
+AUG-070,"Berapa rentang harga koleksi syal, kemeja pria, dan busana siap pakai?",purchase_faq,purchase_faq,aug:aug-faq-id-3,train,augmented,ai_aug_v2
+AUG-071,Apakah biaya ongkos kirim dihitung terpisah dari harga yang tertera di katalog?,purchase_faq,purchase_faq,aug:aug-faq-id-4,train,augmented,ai_aug_v2
+AUG-072,Metode transfer dan pembayaran digital apa saja yang didukung toko ini?,purchase_faq,purchase_faq,aug:aug-faq-id-5,train,augmented,ai_aug_v2
+AUG-073,Kapan jadwal admin layanan pelanggan aktif melayani konsultasi pemesanan?,purchase_faq,purchase_faq,aug:aug-faq-id-6,train,augmented,ai_aug_v2
+AUG-074,Siapa presiden pertama Republik Indonesia dan kapan kemerdekaan diproklamasikan?,out_of_scope,out_of_scope,aug:aug-oos-general-1,train,augmented,ai_aug_v2
+AUG-075,Tolong bantu hitung hasil akar kuadrat dari 144 ditambah 25.,out_of_scope,out_of_scope,aug:aug-oos-general-2,train,augmented,ai_aug_v2
+AUG-076,Berapa nilai tukar kurs dolar Amerika terhadap rupiah hari ini?,out_of_scope,out_of_scope,aug:aug-oos-general-3,train,augmented,ai_aug_v2
+AUG-077,Bagaimana cara mengatasi laptop Windows yang lemot dan sering hang?,out_of_scope,out_of_scope,aug:aug-oos-general-4,train,augmented,ai_aug_v2
+AUG-078,Rekomendasi film komedi terbaru yang sedang tayang di bioskop minggu ini apa ya?,out_of_scope,out_of_scope,aug:aug-oos-general-5,train,augmented,ai_aug_v2
+AUG-079,Apa saja gejala demam berdarah dan obat penurun panas yang aman?,out_of_scope,out_of_scope,aug:aug-oos-general-6,train,augmented,ai_aug_v2
+AUG-080,Berapa jarak tempuh dari Surabaya ke Yogyakarta lewat jalan tol?,out_of_scope,out_of_scope,aug:aug-oos-general-7,train,augmented,ai_aug_v2
+AUG-081,Tolong buatkan contoh kode Python untuk mengurutkan angka dalam array.,out_of_scope,out_of_scope,aug:aug-oos-general-8,train,augmented,ai_aug_v2
+AUG-082,Apa perbedaan antara saham blue chip dan reksa dana pasar uang?,out_of_scope,out_of_scope,aug:aug-oos-general-9,train,augmented,ai_aug_v2
+AUG-083,Bagaimana cara menghitung keliling lingkaran jika jari-jarinya 14 cm?,out_of_scope,out_of_scope,aug:aug-oos-general-10,train,augmented,ai_aug_v2
+AUG-084,Rekomendasi kafe estetik dan tempat makan enak di daerah Kemang dong.,out_of_scope,out_of_scope,aug:aug-oos-general-11,train,augmented,ai_aug_v2
+AUG-085,Bagaimana cara mengurus perpanjangan paspor elektronik secara online?,out_of_scope,out_of_scope,aug:aug-oos-general-12,train,augmented,ai_aug_v2
+AUG-086,"Apakah toko ini menjual jam tangan mewah, kacamata hitam, atau perhiasan emas?",out_of_scope,out_of_scope,aug:aug-oos-nonstore-1,train,augmented,ai_aug_v2
+AUG-087,"Ada jual laptop gaming, smartphone, atau aksesoris elektronik gak min?",out_of_scope,out_of_scope,aug:aug-oos-nonstore-2,train,augmented,ai_aug_v2
+AUG-088,Apakah Batik Riana Kesuma menyediakan jasa katering dan dekorasi gedung pernikahan?,out_of_scope,out_of_scope,aug:aug-oos-nonstore-3,train,augmented,ai_aug_v2
+AUG-089,"Bisa pesan sepatu sneakers kulit, sandal pesta, atau koper kabin di sini?",out_of_scope,out_of_scope,aug:aug-oos-nonstore-4,train,augmented,ai_aug_v2
+AUG-090,Apakah tersedia layanan sewa mobil pengantin dan fotografer prewedding?,out_of_scope,out_of_scope,aug:aug-oos-nonstore-5,train,augmented,ai_aug_v2
+AUG-091,"Min jual skincare, lipstik, atau paket make up wisuda gak?",out_of_scope,out_of_scope,aug:aug-oos-nonstore-6,train,augmented,ai_aug_v2
+AUG-092,"Apakah di sini menjual perlengkapan bayi, baju balita, atau mainan anak?",out_of_scope,out_of_scope,aug:aug-oos-nonstore-7,train,augmented,ai_aug_v2
+AUG-093,Bisa beli tiket pesawat murah dan booking hotel bintang lima lewat chatbot ini?,out_of_scope,out_of_scope,aug:aug-oos-nonstore-8,train,augmented,ai_aug_v2
+AUG-094,"Apakah ada program kredit tanpa agunan, paylater cicilan, atau pinjaman modal?",out_of_scope,out_of_scope,aug:aug-oos-nonstore-9,train,augmented,ai_aug_v2
+AUG-095,"Apakah toko menjual mukena bordir, sajadah travel, atau sarung tenun?",out_of_scope,out_of_scope,aug:aug-oos-nonstore-10,train,augmented,ai_aug_v2
+AUG-096,Apakah buka lowongan kerja admin gudang atau magang desain grafis bulan ini?,out_of_scope,out_of_scope,aug:aug-oos-nonstore-11,train,augmented,ai_aug_v2
+AUG-097,Bisa minta alamat rumah pribadi pemilik brand atau lokasi pabrik jahitnya?,out_of_scope,out_of_scope,aug:aug-oos-nonstore-12,train,augmented,ai_aug_v2
+AUG-098,What is the weather forecast in Jakarta or Bali this weekend?,out_of_scope,out_of_scope,aug:aug-oos-en-1,train,augmented,ai_aug_v2
+AUG-099,Can you recommend the best Indonesian restaurant near Grand Indonesia?,out_of_scope,out_of_scope,aug:aug-oos-en-2,train,augmented,ai_aug_v2
+AUG-100,How do I calculate compound interest on a five-year bank deposit?,out_of_scope,out_of_scope,aug:aug-oos-en-3,train,augmented,ai_aug_v2
+AUG-101,"Do you sell leather handbags, high heels, or luxury perfumes here?",out_of_scope,out_of_scope,aug:aug-oos-en-4,train,augmented,ai_aug_v2
+AUG-102,Can you help me debug a JavaScript error in my React application?,out_of_scope,out_of_scope,aug:aug-oos-en-5,train,augmented,ai_aug_v2
+AUG-103,"Do you offer wedding photography, makeup artist packages, or dress rentals?",out_of_scope,out_of_scope,aug:aug-oos-en-6,train,augmented,ai_aug_v2

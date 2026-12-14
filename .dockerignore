@@ -1,0 +1,20 @@
+# Virtual environments & caches
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Secrets & local-only files (NEVER bake .env or local raw dumps into Docker image)
+.env
+.env.*
+!.env.example
+data/local/
+
+# Local artifacts rebuilt cleanly during `docker build`
+model_assets/*
+!model_assets/.gitignore
+
+# Git metadata
+.git/
+.gitignore

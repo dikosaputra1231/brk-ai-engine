@@ -1,0 +1,201 @@
+question_id,text,intent,paraphrase_group,split,data_origin
+INT-001,Ada blus batik warna marun?,product_search,search-marun,train,synthetic
+INT-002,Tolong carikan atasan batik bernuansa merah marun.,product_search,search-marun,train,synthetic
+INT-003,Yang warnanya marun ada model apa aja ya?,product_search,search-marun,train,synthetic
+INT-004,Boleh lihat pilihan batik dengan warna merah anggur?,product_search,search-marun,train,synthetic
+INT-005,Aku lagi cari batik marun. Ada rekomendasi?,product_search,search-marun,train,synthetic
+INT-006,Ada batik perempuan yang cocok buat kondangan?,product_search,search-kondangan,train,synthetic
+INT-007,Minta rekomendasi busana batik untuk tamu pernikahan dong.,product_search,search-kondangan,train,synthetic
+INT-008,Batik model apa yang cocok dipakai ke resepsi malam?,product_search,search-kondangan,train,synthetic
+INT-009,Boleh lihat koleksi yang pantas untuk acara nikah?,product_search,search-kondangan,train,synthetic
+INT-010,Aku mau cari baju batik buat datang ke undangan nikah.,product_search,search-kondangan,train,synthetic
+INT-011,Bisa tampilkan blus batik yang tersedia dalam ukuran XL?,product_search,search-xl,train,synthetic
+INT-012,Atasan batik ukuran XL ada pilihan apa saja?,product_search,search-xl,train,synthetic
+INT-013,Lagi cari baju batik perempuan size XL nih.,product_search,search-xl,train,synthetic
+INT-014,Cariin atasan batik yang ada ukuran XL dong.,product_search,search-xl,train,synthetic
+INT-015,Di katalog ada batik wanita yang muat ukuran XL nggak?,product_search,search-xl,train,synthetic
+INT-016,Koleksi kebaya batiknya yang lengan panjang ada apa aja?,product_search,search-kebaya,train,synthetic
+INT-017,Ada kebaya batik lengan panjang buat perempuan?,product_search,search-kebaya,train,synthetic
+INT-018,Boleh rekomendasikan kebaya batik berlengan panjang?,product_search,search-kebaya,train,synthetic
+INT-019,Coba tampilkan model kebaya yang lengannya panjang.,product_search,search-kebaya,train,synthetic
+INT-020,Aku nyari kebaya bermotif batik dengan lengan panjang.,product_search,search-kebaya,train,synthetic
+INT-021,Ada pilihan batik buat kerja di kantor?,product_search,search-kantor,train,synthetic
+INT-022,Tolong carikan baju batik yang cocok untuk rapat formal.,product_search,search-kantor,train,synthetic
+INT-023,Mau lihat atasan batik yang rapi buat kerja.,product_search,search-kantor,train,synthetic
+INT-024,Batik model apa yang pas dipakai untuk acara kantor?,product_search,search-kantor,train,synthetic
+INT-025,Ada rekomendasi batik yang sopan dan cocok buat ngantor?,product_search,search-kantor,train,synthetic
+INT-026,Baju batik di bawah tiga ratus ribu ada apa aja?,product_search,search-anggaran,train,synthetic
+INT-027,Tampilkan produk batik yang harganya maksimal Rp300.000.,product_search,search-anggaran,train,synthetic
+INT-028,Tolong pilihkan atasan batik dengan budget 300 ribu.,product_search,search-anggaran,train,synthetic
+INT-029,Opsi batik wanita tiga ratus ribuan ke bawah ada?,product_search,search-anggaran,train,synthetic
+INT-030,Lagi nyari batik yang masuk anggaran sekitar 300 ribu.,product_search,search-anggaran,train,synthetic
+INT-031,Bisa carikan batik berbahan katun yang adem?,product_search,search-katun,validation,synthetic
+INT-032,Ada rekomendasi atasan batik dari kain katun ringan?,product_search,search-katun,validation,synthetic
+INT-033,Mau lihat koleksi batik berbahan katun.,product_search,search-katun,validation,synthetic
+INT-034,Dari katalog ini mana saja yang terbuat dari katun?,product_search,search-katun,validation,synthetic
+INT-035,Tampilkan blus batik yang bahannya katun dong.,product_search,search-katun,validation,synthetic
+INT-036,Ada batik motif kecil yang cocok buat dipakai santai?,product_search,search-santai,validation,synthetic
+INT-037,Cariin model batik kasual dengan corak minimalis.,product_search,search-santai,validation,synthetic
+INT-038,Boleh lihat batik sehari-hari dengan motif yang sederhana?,product_search,search-santai,validation,synthetic
+INT-039,Apa saja pilihan batik bermotif halus untuk jalan sore?,product_search,search-santai,validation,synthetic
+INT-040,Pengen cari batik yang santai dengan motif kecil-kecil.,product_search,search-santai,validation,synthetic
+INT-041,Ada rekomendasi batik buat kado ulang tahun ibu?,product_search,search-kado,test,synthetic
+INT-042,Tolong pilihkan busana batik yang cocok dijadikan hadiah untuk mama.,product_search,search-kado,test,synthetic
+INT-043,Kalau mau kasih hadiah batik ke ibu pilih yang mana ya?,product_search,search-kado,test,synthetic
+INT-044,Lagi cari batik untuk kado orang tua perempuan.,product_search,search-kado,test,synthetic
+INT-045,Boleh lihat pilihan batik yang cocok buat hadiah ke ibu?,product_search,search-kado,test,synthetic
+INT-046,Ada batik motif senada untuk pasangan?,product_search,search-pasangan,test,synthetic
+INT-047,Tolong carikan dua busana batik yang bisa dipakai serasi berdua.,product_search,search-pasangan,test,synthetic
+INT-048,Koleksi baju batik couple ada model apa aja?,product_search,search-pasangan,test,synthetic
+INT-049,Aku mau cari batik pria dan wanita yang coraknya sepasang.,product_search,search-pasangan,test,synthetic
+INT-050,Bisa tampilkan pilihan batik yang motifnya cocok untuk dipakai berpasangan?,product_search,search-pasangan,test,synthetic
+INT-051,Blus yang sedang saya lihat ini bahannya apa?,product_detail,detail-bahan,train,synthetic
+INT-052,Atasan pada halaman ini pakai kain jenis apa ya?,product_detail,detail-bahan,train,synthetic
+INT-053,Bahan baju di foto ini katun atau rayon?,product_detail,detail-bahan,train,synthetic
+INT-054,Mau tanya jenis kain yang dipakai untuk blus ini.,product_detail,detail-bahan,train,synthetic
+INT-055,Kebaya ini terbuat dari bahan apa?,product_detail,detail-bahan,train,synthetic
+INT-056,Berapa lingkar dada ukuran M untuk blus ini?,product_detail,detail-ukur-dada,train,synthetic
+INT-057,Untuk produk yang ini ukuran M nya lingkar dadanya berapa?,product_detail,detail-ukur-dada,train,synthetic
+INT-058,Boleh minta ukuran lingkar dada size M pada atasan ini?,product_detail,detail-ukur-dada,train,synthetic
+INT-059,Dada ukuran M di tabel baju ini berapa sentimeter ya?,product_detail,detail-ukur-dada,train,synthetic
+INT-060,Mau cek lebar bagian dada blus ini untuk ukuran M.,product_detail,detail-ukur-dada,train,synthetic
+INT-061,Bagaimana cara mencuci kain batik yang ini?,product_detail,detail-cuci,train,synthetic
+INT-062,Blus pada halaman ini bisa dicuci pakai mesin nggak?,product_detail,detail-cuci,train,synthetic
+INT-063,Untuk kebaya ini lebih baik dicuci tangan atau pakai mesin?,product_detail,detail-cuci,train,synthetic
+INT-064,Ada petunjuk cuci khusus untuk baju yang saya buka ini?,product_detail,detail-cuci,train,synthetic
+INT-065,Kalau batik ini kena noda cara cucinya gimana?,product_detail,detail-cuci,train,synthetic
+INT-066,Apa nama motif batik di blus ini?,product_detail,detail-motif,train,synthetic
+INT-067,Kain pada foto produk ini coraknya disebut apa ya?,product_detail,detail-motif,train,synthetic
+INT-068,Untuk baju yang ini apakah motifnya parang?,product_detail,detail-motif,train,synthetic
+INT-069,Batik yang sedang saya buka ini termasuk motif apa?,product_detail,detail-motif,train,synthetic
+INT-070,Boleh tahu nama corak pada kebaya ini?,product_detail,detail-motif,train,synthetic
+INT-071,Produk yang ini dapat atasan dan bawahan sekaligus?,product_detail,detail-set,train,synthetic
+INT-072,Kebaya pada foto ini dijual satu set dengan kainnya?,product_detail,detail-set,train,synthetic
+INT-073,Bawahan yang ada di gambar termasuk dalam paket blus ini nggak?,product_detail,detail-set,train,synthetic
+INT-074,Kalau pesan item ini isinya lengkap seperti di foto atau hanya atasannya?,product_detail,detail-set,train,synthetic
+INT-075,Set batik ini terdiri dari pakaian apa saja?,product_detail,detail-set,train,synthetic
+INT-076,Berapa panjang lengan untuk kemeja batik ini?,product_detail,detail-panjang-lengan,train,synthetic
+INT-077,Lengan blus yang ini panjangnya sampai siku atau ke pergelangan?,product_detail,detail-panjang-lengan,train,synthetic
+INT-078,Boleh lihat ukuran panjang lengan kebaya yang ini?,product_detail,detail-panjang-lengan,train,synthetic
+INT-079,Untuk atasan di halaman ini ada info panjang lengannya?,product_detail,detail-panjang-lengan,train,synthetic
+INT-080,Mau ukur lengan dulu. Lengan baju ini berapa cm ya?,product_detail,detail-panjang-lengan,train,synthetic
+INT-081,Harga blus yang sedang saya lihat ini berapa?,product_detail,detail-harga,validation,synthetic
+INT-082,Untuk kebaya pada halaman ini kena berapa rupiah?,product_detail,detail-harga,validation,synthetic
+INT-083,Boleh tahu berapa harga satuan kain ini?,product_detail,detail-harga,validation,synthetic
+INT-084,Berapa nominal yang tertera untuk batik yang ini?,product_detail,detail-harga,validation,synthetic
+INT-085,Kalau beli satu atasan yang di foto ini harganya berapa ya?,product_detail,detail-harga,validation,synthetic
+INT-086,Warna asli batik ini seperti di foto atau lebih gelap?,product_detail,detail-warna-foto,validation,synthetic
+INT-087,Blus pada gambar ini warna aslinya biru tua atau hitam?,product_detail,detail-warna-foto,validation,synthetic
+INT-088,Mau memastikan warna kebaya yang ini. Di foto kelihatannya agak kehijauan.,product_detail,detail-warna-foto,validation,synthetic
+INT-089,Warna produk yang sedang saya buka sama seperti gambar katalog?,product_detail,detail-warna-foto,validation,synthetic
+INT-090,Secara langsung warna kain ini mendekati gambar pertama atau kedua?,product_detail,detail-warna-foto,validation,synthetic
+INT-091,Stok ukuran L untuk blus ini masih ada?,product_detail,detail-stok,test,synthetic
+INT-092,Kemeja yang sedang saya lihat tersedia dalam ukuran L nggak?,product_detail,detail-stok,test,synthetic
+INT-093,Boleh cek ketersediaan size L pada produk yang ini?,product_detail,detail-stok,test,synthetic
+INT-094,Untuk kebaya di halaman ini apakah ukuran L sudah habis?,product_detail,detail-stok,test,synthetic
+INT-095,Yang ini masih bisa dipesan size L kah?,product_detail,detail-stok,test,synthetic
+INT-096,Batik pada halaman ini nyaman dipakai lama di luar ruangan?,product_detail,detail-nyaman,test,synthetic
+INT-097,Apakah kain blus ini terasa gerah kalau dipakai siang hari?,product_detail,detail-nyaman,test,synthetic
+INT-098,Untuk acara outdoor siang apakah kebaya yang ini cukup adem?,product_detail,detail-nyaman,test,synthetic
+INT-099,Baju yang itu enak dipakai seharian di cuaca panas nggak?,product_detail,detail-nyaman,test,synthetic
+INT-100,Kalau panas-panasan pakai atasan ini kira-kira bahannya nyaman?,product_detail,detail-nyaman,test,synthetic
+INT-101,Gimana langkah checkout di website ini?,purchase_faq,faq-checkout,train,synthetic
+INT-102,Setelah masukin batik ke keranjang cara buat pesanan gimana?,purchase_faq,faq-checkout,train,synthetic
+INT-103,Kalau baru pertama beli di sini mulai checkout dari mana?,purchase_faq,faq-checkout,train,synthetic
+INT-104,Boleh jelaskan cara pesan produk lewat toko online ini?,purchase_faq,faq-checkout,train,synthetic
+INT-105,Dari keranjang sampai pesanan dibuat urutannya bagaimana?,purchase_faq,faq-checkout,train,synthetic
+INT-106,Pembayarannya bisa pakai transfer bank?,purchase_faq,faq-bayar,train,synthetic
+INT-107,Apa saja metode bayar yang tersedia saat pesan batik?,purchase_faq,faq-bayar,train,synthetic
+INT-108,Toko ini menerima pembayaran melalui dompet digital nggak?,purchase_faq,faq-bayar,train,synthetic
+INT-109,Kalau checkout bisa pilih cara bayar apa aja?,purchase_faq,faq-bayar,train,synthetic
+INT-110,Bolehkah bayar pesanan lewat kartu debit?,purchase_faq,faq-bayar,train,synthetic
+INT-111,Kalau kirim pesanan ke Bandung ongkirnya dihitung bagaimana?,purchase_faq,faq-ongkir,train,synthetic
+INT-112,Di mana bisa cek biaya kirim sebelum pesan?,purchase_faq,faq-ongkir,train,synthetic
+INT-113,Ada batas wilayah untuk pengiriman paket dari toko ini?,purchase_faq,faq-ongkir,train,synthetic
+INT-114,Bisa cek dulu ongkos pengiriman ke luar Jawa?,purchase_faq,faq-ongkir,train,synthetic
+INT-115,Ongkir biasanya ditentukan dari alamat atau jumlah barang?,purchase_faq,faq-ongkir,train,synthetic
+INT-116,Kalau baju yang dikirim kebesaran boleh tukar ukuran?,purchase_faq,faq-retur,train,synthetic
+INT-117,Apa syarat pengembalian barang dari toko ini?,purchase_faq,faq-retur,train,synthetic
+INT-118,Cara mengajukan penukaran pesanan batik bagaimana?,purchase_faq,faq-retur,train,synthetic
+INT-119,Apakah saya bisa retur jika produk yang datang cacat?,purchase_faq,faq-retur,train,synthetic
+INT-120,Setelah paket diterima ada batas waktu untuk minta penukaran?,purchase_faq,faq-retur,train,synthetic
+INT-121,Kalau salah memasukkan alamat pesanan bisa diubah?,purchase_faq,faq-ubah,train,synthetic
+INT-122,Bagaimana cara memperbaiki nomor telepon pada pesanan yang sudah dibuat?,purchase_faq,faq-ubah,train,synthetic
+INT-123,Bisakah mengganti alamat tujuan sebelum paket dikirim?,purchase_faq,faq-ubah,train,synthetic
+INT-124,Setelah checkout masih bisa revisi data penerima pesanan nggak?,purchase_faq,faq-ubah,train,synthetic
+INT-125,Tadi salah tulis alamat saat pesan. Cara editnya gimana ya?,purchase_faq,faq-ubah,train,synthetic
+INT-126,Bisa beli lewat website lalu ambil barang sendiri di toko?,purchase_faq,faq-ambil,train,synthetic
+INT-127,Kalau nggak mau dikirim apakah pesanan batik bisa diambil di counter?,purchase_faq,faq-ambil,train,synthetic
+INT-128,Ada opsi ambil langsung untuk barang yang dipesan online?,purchase_faq,faq-ambil,train,synthetic
+INT-129,Bagaimana prosedur mengambil pesanan online di gerai?,purchase_faq,faq-ambil,train,synthetic
+INT-130,Apakah toko menyediakan cara pesan online terus ambil di lokasi?,purchase_faq,faq-ambil,train,synthetic
+INT-131,Di mana lihat nomor resi setelah pesanan dikirim?,purchase_faq,faq-lacak,validation,synthetic
+INT-132,Gimana cara melacak paket batik saya?,purchase_faq,faq-lacak,validation,synthetic
+INT-133,Saya sudah pesan. Bisa cek tahapan pengirimannya lewat mana?,purchase_faq,faq-lacak,validation,synthetic
+INT-134,Nomor pelacakan pesanan biasanya muncul di mana ya?,purchase_faq,faq-lacak,validation,synthetic
+INT-135,Kalau paket sudah dikirim bagaimana cara tahu posisi paketnya?,purchase_faq,faq-lacak,validation,synthetic
+INT-136,Kalau punya kode promo dimasukkannya di bagian mana?,purchase_faq,faq-voucher,validation,synthetic
+INT-137,Di mana tempat memasukkan voucher saat checkout?,purchase_faq,faq-voucher,validation,synthetic
+INT-138,Bagaimana cara menggunakan kupon untuk belanja online di sini?,purchase_faq,faq-voucher,validation,synthetic
+INT-139,Kenapa kode voucher saya tidak bisa dipakai saat memesan?,purchase_faq,faq-voucher,validation,synthetic
+INT-140,Ada ketentuan pemakaian kode potongan untuk pesanan online?,purchase_faq,faq-voucher,validation,synthetic
+INT-141,Setelah membeli saya bisa minta bukti transaksi di mana?,purchase_faq,faq-bukti,test,synthetic
+INT-142,Bagaimana cara mendapatkan nota untuk pesanan batik saya?,purchase_faq,faq-bukti,test,synthetic
+INT-143,Apakah ada invoice setelah pesanan selesai dibuat?,purchase_faq,faq-bukti,test,synthetic
+INT-144,Kalau butuh kwitansi pembelian harus menghubungi siapa?,purchase_faq,faq-bukti,test,synthetic
+INT-145,Bukti pembayaran dari toko dikirim lewat mana ya?,purchase_faq,faq-bukti,test,synthetic
+INT-146,Harus punya akun dulu untuk pesan batik di website ini?,purchase_faq,faq-akun,test,synthetic
+INT-147,Apakah bisa checkout sebagai tamu tanpa mendaftar?,purchase_faq,faq-akun,test,synthetic
+INT-148,Kalau belum daftar apa tetap bisa membuat pesanan?,purchase_faq,faq-akun,test,synthetic
+INT-149,Saya belum login. Apa boleh lanjut ke checkout?,purchase_faq,faq-akun,test,synthetic
+INT-150,Apakah membuat akun pelanggan wajib untuk belanja online?,purchase_faq,faq-akun,test,synthetic
+INT-151,Berapa tiket kereta ke Bandung hari ini?,out_of_scope,oos-kereta,train,synthetic
+INT-152,Boleh cek jadwal kereta pagi dari Jakarta ke Bandung?,out_of_scope,oos-kereta,train,synthetic
+INT-153,Kereta terakhir tujuan Bandung berangkat jam berapa?,out_of_scope,oos-kereta,train,synthetic
+INT-154,Ada rekomendasi kereta murah buat ke Bandung?,out_of_scope,oos-kereta,train,synthetic
+INT-155,Stasiun mana yang melayani kereta ke Bandung?,out_of_scope,oos-kereta,train,synthetic
+INT-156,Bogor sore ini kira-kira hujan nggak?,out_of_scope,oos-cuaca,train,synthetic
+INT-157,Bagaimana prakiraan cuaca Bogor nanti sore?,out_of_scope,oos-cuaca,train,synthetic
+INT-158,Perlu bawa payung kalau ke Bogor sore ini?,out_of_scope,oos-cuaca,train,synthetic
+INT-159,Cuaca di Bogor mendung atau cerah menjelang sore?,out_of_scope,oos-cuaca,train,synthetic
+INT-160,Coba cek kemungkinan hujan sore ini di Bogor.,out_of_scope,oos-cuaca,train,synthetic
+INT-161,Bagaimana cara masak nasi goreng yang sederhana?,out_of_scope,oos-resep,train,synthetic
+INT-162,Ada resep nasi goreng rumahan buat satu orang?,out_of_scope,oos-resep,train,synthetic
+INT-163,Bumbu apa saja untuk bikin nasi goreng?,out_of_scope,oos-resep,train,synthetic
+INT-164,Boleh jelaskan langkah memasak nasi goreng?,out_of_scope,oos-resep,train,synthetic
+INT-165,Mau bikin nasi goreng. Bahan dasarnya apa aja?,out_of_scope,oos-resep,train,synthetic
+INT-166,Siapa yang menang pertandingan sepak bola tadi malam?,out_of_scope,oos-skor,train,synthetic
+INT-167,Berapa skor akhir pertandingan bola semalam?,out_of_scope,oos-skor,train,synthetic
+INT-168,Hasil laga sepak bola yang tadi itu apa ya?,out_of_scope,oos-skor,train,synthetic
+INT-169,Boleh cek klub mana yang menang di pertandingan semalam?,out_of_scope,oos-skor,train,synthetic
+INT-170,Ada hasil skor bola tadi malam?,out_of_scope,oos-skor,train,synthetic
+INT-171,Kenapa HP saya nggak mau tersambung ke Wi-Fi?,out_of_scope,oos-wifi,train,synthetic
+INT-172,Bagaimana memperbaiki koneksi Wi-Fi di ponsel?,out_of_scope,oos-wifi,train,synthetic
+INT-173,Ponsel saya tidak bisa masuk jaringan nirkabel. Caranya gimana?,out_of_scope,oos-wifi,train,synthetic
+INT-174,Wifi di HP putus terus. Apa yang bisa saya cek?,out_of_scope,oos-wifi,train,synthetic
+INT-175,Mau sambung HP ke Wi-Fi rumah tapi selalu gagal.,out_of_scope,oos-wifi,train,synthetic
+INT-176,Bagaimana cara memperpanjang SIM yang hampir habis?,out_of_scope,oos-sim,train,synthetic
+INT-177,Syarat perpanjangan SIM A apa saja?,out_of_scope,oos-sim,train,synthetic
+INT-178,Kalau mau perbarui SIM datangnya ke mana?,out_of_scope,oos-sim,train,synthetic
+INT-179,Bisakah memperpanjang SIM secara online?,out_of_scope,oos-sim,train,synthetic
+INT-180,Berapa biaya perpanjangan surat izin mengemudi?,out_of_scope,oos-sim,train,synthetic
+INT-181,Apa perbedaan bunga tabungan dengan bunga deposito?,out_of_scope,oos-tabungan,validation,synthetic
+INT-182,Bisa jelaskan bedanya imbal hasil deposito dan bunga tabungan biasa?,out_of_scope,oos-tabungan,validation,synthetic
+INT-183,Mengapa bunga rekening tabungan biasanya berbeda dari deposito?,out_of_scope,oos-tabungan,validation,synthetic
+INT-184,Kalau dibandingkan dengan deposito cara menghitung bunga tabungan bagaimana?,out_of_scope,oos-tabungan,validation,synthetic
+INT-185,Deposito dan tabungan punya sistem bunga yang sama nggak?,out_of_scope,oos-tabungan,validation,synthetic
+INT-186,Bagaimana cara mencari luas segitiga?,out_of_scope,oos-segitiga,validation,synthetic
+INT-187,Apa rumus luas bangun segitiga?,out_of_scope,oos-segitiga,validation,synthetic
+INT-188,Jika alas segitiga 10 cm dan tingginya 4 cm berapa luasnya?,out_of_scope,oos-segitiga,validation,synthetic
+INT-189,Aku perlu contoh menghitung luas segitiga untuk tugas matematika.,out_of_scope,oos-segitiga,validation,synthetic
+INT-190,Gimana menghitung luas segitiga dari alas dan tinggi?,out_of_scope,oos-segitiga,validation,synthetic
+INT-191,Gimana cara memulai latihan jogging untuk pemula?,out_of_scope,oos-jogging,test,synthetic
+INT-192,Boleh buatkan jadwal lari santai untuk orang yang baru mulai?,out_of_scope,oos-jogging,test,synthetic
+INT-193,Pemula sebaiknya jogging berapa kali seminggu?,out_of_scope,oos-jogging,test,synthetic
+INT-194,Mau mulai rutin lari pagi. Mulai dari durasi berapa ya?,out_of_scope,oos-jogging,test,synthetic
+INT-195,Ada tips latihan jogging secara bertahap bagi pemula?,out_of_scope,oos-jogging,test,synthetic
+INT-196,Ada rekomendasi tempat wisata alam di sekitar Malang?,out_of_scope,oos-wisata,test,synthetic
+INT-197,Mau liburan ke Malang. Destinasi alam yang menarik apa aja?,out_of_scope,oos-wisata,test,synthetic
+INT-198,Bisa carikan lokasi wisata alam untuk akhir pekan dekat Malang?,out_of_scope,oos-wisata,test,synthetic
+INT-199,Boleh rekomendasikan tempat jalan-jalan dekat Malang dengan pemandangan alam?,out_of_scope,oos-wisata,test,synthetic
+INT-200,Kalau punya sehari di Malang wisata alam mana yang bisa dikunjungi?,out_of_scope,oos-wisata,test,synthetic

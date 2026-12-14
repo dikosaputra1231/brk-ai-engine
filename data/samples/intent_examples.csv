@@ -1,0 +1,5 @@
+question_id,text,intent
+demo-intent-001,Ada batik warna marun?,product_search
+demo-intent-002,Bagaimana cara merawat blus batik ini?,product_detail
+demo-intent-003,Bagaimana cara checkout?,purchase_faq
+demo-intent-004,Berapa hasil 2 + 2?,out_of_scope

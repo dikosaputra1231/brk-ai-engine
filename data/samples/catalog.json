@@ -1,0 +1,11 @@
+[
+  {
+    "product_id": "DEMO-001",
+    "source_id": "sample-product-demo-001",
+    "data_origin": "synthetic",
+    "name": "Blus Batik Contoh",
+    "category": "blus",
+    "color": "marun",
+    "stock": null
+  }
+]
