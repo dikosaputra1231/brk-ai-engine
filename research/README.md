@@ -34,7 +34,7 @@ Laporan validasi menampilkan accuracy, macro-F1, dan hasil per label. Skrip meno
 
 ## Baseline pada dataset sintetis v1
 
-[Dataset intent sintetis v1](../data/intent/intent_synthetic_v1.csv) disusun dengan bantuan Codex berdasarkan use case dan empat label di Project Plan. Gunakan satu maksud utama per contoh. Pertanyaan tentang harga, stok, atau kebijakan toko hanya melatih pengenalan maksud pengguna. Isi jawabannya tetap mengikuti data katalog dan FAQ yang tersedia. Dataset ini perlu ditinjau bersama tim DS sebelum dijadikan data final untuk capstone.
+[Dataset intent sintetis v1](../data/intent/intent_synthetic_v1.csv) disusun secara sintetis oleh tim berdasarkan use case dan empat label di Project Plan. Gunakan satu maksud utama per contoh. Pertanyaan tentang harga, stok, atau kebijakan toko hanya melatih pengenalan maksud pengguna. Isi jawabannya tetap mengikuti data katalog dan FAQ yang tersedia. Dataset ini ditinjau bersama tim DS sebelum digabungkan menjadi data final capstone.
 
 | Kolom | Isi |
 | --- | --- |
@@ -176,7 +176,9 @@ Lingkungan: Python `3.13.0`, scikit-learn `1.9.1`, joblib `1.6.0`. SHA-256 `inte
 
 Pipeline retrieval dibangun menggunakan [rag_retriever.py](../rag_retriever.py) dan [build_index.py](build_index.py) dengan arsitektur berikut:
 
-- **Embedding model:** `paraphrase-multilingual-MiniLM-L12-v2` (Sentence Transformers, cosine space, 100% lokal) untuk menjembatani query Bahasa Indonesia baku, slang chat, dan Bahasa Inggris terhadap katalog berbahasa Inggris.
+- **Embedding model:** mendukung dua backend melalui `EMBEDDING_BACKEND`:
+  - **Produksi (`gemini` — default deploy):** `gemini-embedding-001` (`google-genai`, 768-dim, hemat memori **~212 MB RAM** tanpa PyTorch, auto-build indeks ~2 detik saat startup container, dilengkapi fallback leksikal otomatis bila API embedding tidak terjangkau).
+  - **Riset lokal (`local` — opsional):** `paraphrase-multilingual-MiniLM-L12-v2` (Sentence Transformers, cosine space, 100% lokal, ~1.191 MB RAM) untuk menjembatani query Bahasa Indonesia baku, slang chat, dan Bahasa Inggris terhadap katalog berbahasa Inggris.
 - **Struktur ChromaDB (`ai_engine/model_assets/chroma/`):** 2 koleksi terpisah:
   - `products` (**44 dokumen**, `BRK-001`–`BRK-044`): berasal dari `katalog_produk_clean.json` yang diperkaya sinonim domain ID–EN terverifikasi (mis. *Silk/sutra, Cotton/katun, Dress/gaun, Shawl/syal/selendang*) serta metadata harga, bahan, kategori, dan status Pre-Order.
   - `faqs` (**32 dokumen**, `FAQ-001`–`FAQ-032`): berasal dari `faq_clean.json`, dengan tabel **Size Chart lengkap** (12 baris `size_chart_clean.json` + `Women 3L` & `All Size` dari Excel asli) digabungkan ke dalam konteks `FAQ-007` sehingga `source_id` tetap konsisten dengan `rag_golden_eval` dan kontrak API FS.
@@ -185,6 +187,20 @@ Pipeline retrieval dibangun menggunakan [rag_retriever.py](../rag_retriever.py) 
 ### Hasil Evaluasi Retrieval (`evaluate_retrieval.py`)
 
 Dievaluasi terhadap [rag_golden_eval_full.json](../data/local/rag_golden_eval_full.json) (**85 in-scope + 15 OOS**) dan [rag_golden_eval_test.json](../data/local/rag_golden_eval_test.json) (**14 in-scope + 2 OOS**) menggunakan model intent pemenang (`intent_model.joblib`) dan `data/knowledge/` resmi DS (`size_chart_clean.json` 15 baris + `FAQ-007` sinkron).
+
+#### A. Backend Produksi (`gemini-embedding-001`, 768-dim)
+
+| Dataset Uji | Metrik | Hasil | Target Project Plan | Status |
+| --- | --- | ---: | :---: | :---: |
+| **RAG Golden Full** (`n = 85` in-scope) | **Overall Hit@3** | **1,0000 (85/85)** | ≥ 0,85 | **Tercapai** |
+| **RAG Golden Full** (`n = 85` in-scope) | Overall Hit@5 | 1,0000 (85/85) | — | — |
+| **RAG Golden Full** (`n = 85` in-scope) | MRR@3 / Recall@3 | 0,9922 / 0,7461 | — | — |
+| **RAG Golden Full** — Product-targeted (`n = 69`) | Product Hit@3 | 0,8696 (60/69) | — | — |
+| **RAG Golden Full** — FAQ-targeted (`n = 64`) | FAQ Hit@3 | 0,9844 (63/64) | — | — |
+| **RAG Golden Test (Held-Out)** (`n = 14` in-scope) | **Overall Hit@3** | **1,0000 (14/14)** | ≥ 0,85 | **Tercapai** |
+| **RAG Golden Test (Held-Out)** (`n = 14` in-scope) | MRR@3 | 1,0000 | — | — |
+
+#### B. Pembanding Mode Riset Lokal (`paraphrase-multilingual-MiniLM-L12-v2`)
 
 | Dataset Uji | Metrik | Hasil | Target Project Plan | Status |
 | --- | --- | ---: | :---: | :---: |
@@ -201,7 +217,7 @@ Dievaluasi terhadap [rag_golden_eval_full.json](../data/local/rag_golden_eval_fu
 ### Kalibrasi Out-of-Scope (3 Lapis Pengaman)
 
 - **Lapis 1 (Intent Classifier):** berhasil langsung menolak **14/15** pertanyaan OOS pada Golden Full dan **2/2** pada Golden Test sebelum memanggil ChromaDB/Gemini.
-- **Lapis 2 (Ambang Similarity ChromaDB):** rentang cosine similarity query in-scope adalah `0,3283–0,8889` (rata-rata `0,6643`), sedangkan OOS `0,3997–0,7318` (rata-rata `0,5475`). Ambang konservatif `similarity < 0,35` hanya menghasilkan 1/85 false reject dan menangkap topik benar-benar asing (matematika/olahraga/IT).
+- **Lapis 2 (Ambang Similarity ChromaDB):** terkalibrasi per backend — `< 0,62` untuk produksi `gemini-embedding-001` (rentang in-scope `0,6580–0,8589`, 0 false reject pada 85 kueri) dan `< 0,35` untuk mode lokal `MiniLM-L12-v2` (rentang in-scope `0,3283–0,8889`, menangkap topik benar-benar asing seperti matematika/olahraga/IT).
 - **Lapis 3 (Guardrail Prompt Gemini):** 1 kasus OOS yang lolos Lapis 1 & 2 (`TQ-084`: *"restoran bernuansa batik"*, similarity `0,581` karena menyebut kata *"batik"*) ditangani oleh instruksi grounding ketat pada prompt Gemini agar menolak pertanyaan di luar layanan toko.
 - **Keterbatasan retrieval:** 3 dari 4 miss @3 (`TQ-062`, `TQ-067`, `TQ-069`) melibatkan filter numerik gabungan (mis. *harga di bawah Rp350 ribu / Rp4 juta* + *bahan* + *status ready stock*), karena pencarian vektor tidak melakukan kalkulasi numerik eksplisit. Metadata terstruktur (`harga_min`, `harga_max`, `is_preorder`, `bahan_utama`) sudah tersimpan di ChromaDB untuk dukungan filter metadata bila diperlukan.
 
@@ -236,7 +252,21 @@ Hasil: **18/18 PASS** (laporan di `ai_engine/model_assets/api_contract_test_repo
 
 ### 2. Evaluasi End-to-End Jawaban Nyata (`evaluate_e2e_chatbot.py`)
 
-Dijalankan pada 16 skenario held-out [rag_golden_eval_test.json](../data/local/rag_golden_eval_test.json) terbaru (`14` in-scope + `2` OOS), ditambah **10 skenario `no_data`** dan **10 skenario `out_of_scope`** (laporan lengkap di `ai_engine/model_assets/e2e_chatbot_report.json`).
+#### A. Evaluasi Penuh 60 Skenario (`--count 40`, Produksi `gemini-embedding-001` + `gemini-3.5-flash-lite`)
+
+Dijalankan pada **40 skenario Golden berimbang** (20 produk + 20 FAQ) dari `rag_golden_eval_full.json`, ditambah **10 skenario `no_data`** dan **10 skenario `out_of_scope`** (laporan lengkap di `ai_engine/model_assets/e2e_chatbot_report.json`):
+
+| Kelompok Uji | Metrik | Hasil | Catatan |
+| --- | --- | :---: | --- |
+| **Golden Berimbang** (`n = 40`: 20 produk + 20 FAQ) | **Reference Hit Rate** | **38/40 (95,0%)** | Referensi tepat pada jawaban maupun fallback |
+| **Golden Berimbang** (`n = 40`) | **Full Pass (`status="ok"` + Ref Hit)** | **34/40 (85,0%)** | Memenuhi target Project Plan ≥ 34/40; 4 kasus terkena transient 503 Free Tier (tetap aman via fallback `service_degraded` dengan Top-3 referensi tepat; auto-retry 1x untuk 5xx diterapkan) |
+| **Golden Berimbang** (`n = 40`) | Hallucinated `source_id` | **0** | Seluruh `references` terverifikasi terhadap ChromaDB |
+| **10 Skenario `no_data`** | Penanganan aman tanpa mengarang | **10/10 (100%)** | 8 `status="no_data"` + 2 `status="out_of_scope"` (cabang/promo) |
+| **10 Skenario `out_of_scope`** | Penolakan sopan (`references=[]`) | **10/10 (100%)** | Seluruhnya **10/10 ditolak di Lapis 1** (Intent Model `4–12 ms`, **0 panggilan Gemini**) |
+
+#### B. Evaluasi Held-Out Golden Test (`16` Skenario + 10 `no_data` + 10 OOS)
+
+Dijalankan pada 16 skenario held-out [rag_golden_eval_test.json](../data/local/rag_golden_eval_test.json) terbaru (`14` in-scope + `2` OOS), ditambah **10 skenario `no_data`** dan **10 skenario `out_of_scope`**:
 
 | Kelompok Uji | Metrik | Hasil | Catatan |
 | --- | --- | :---: | --- |

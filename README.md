@@ -22,9 +22,9 @@ POST /api/v1/chat (message, optional product_id)
   ├─► [2] Hybrid ChromaDB Retriever (ai_engine/rag_retriever.py)
   │         ├─► Normalisasi slang chat + Exact Lookup kode BRK-xxx / product_id
   │         ├─► Pencarian multi-source pada koleksi `products` (44) & `faqs` (32 + Size Chart lengkap di FAQ-007)
-  │         └─► Ambang similarity < 0,35 (tanpa exact ID) ──► Tolak / no_data tanpa Gemini
+  │         └─► Ambang similarity terkalibrasi (< 0,62 produksi `gemini-embedding-001`; < 0,35 mode lokal) ──► Tolak / no_data tanpa Gemini
   │
-  └─► [3] Gemini API Structured Output (gemini-3.5-flash-lite, timeout 15s)
+  └─► [3] Gemini API Structured Output (gemini-3.5-flash-lite, timeout 15s, 1x auto-retry 5xx)
             ├─► Grounding ketat + anti-halusinasi source_id + bahasa adaptif (ID / EN)
             └─► Jika timeout / kuota habis (429) / error ──► status="service_degraded" + fallback fakta lokal ChromaDB
 ```
@@ -53,14 +53,21 @@ Dilatih pada [intent_dataset_v2.csv](data/intent/intent_dataset_v2.csv) (`290 tr
   - **Test DS Murni (`n = 16`):** Accuracy = **0,8750 (14/16)**, **Macro-F1 = 0,8162** *(Target ≥ 0,80 tercapai)*
 
 ### B. Evaluasi Retrieval RAG ChromaDB (`Hit@3`)
-- **RAG Golden Full (`n = 85` in-scope):** **Hit@3 = 0,9529 (81/85)**, Hit@5 = 0,9765 (83/85), MRR@3 = 0,8784 *(Target ≥ 0,85 tercapai)*
-- **RAG Golden Test (`n = 14` in-scope):** **Hit@3 = 0,9286 (13/14)**, MRR@3 = 0,8929 *(Target ≥ 0,85 tercapai)*
+- **Produksi (`EMBEDDING_BACKEND=gemini`, `gemini-embedding-001`, 768-dim, ~212 MB RAM):**
+  - **RAG Golden Full (`n = 85` in-scope):** **Hit@3 = 1,0000 (85/85)**, Hit@5 = 1,0000 (85/85), MRR@3 = 0,9922 *(Target ≥ 0,85 terlampaui sempurna)*
+  - **RAG Golden Test (`n = 14` in-scope):** **Hit@3 = 1,0000 (14/14)**, MRR@3 = 1,0000 *(Target ≥ 0,85 terlampaui sempurna)*
+- **Mode Riset Lokal Opsional (`EMBEDDING_BACKEND=local`, `paraphrase-multilingual-MiniLM-L12-v2`):**
+  - **RAG Golden Full (`n = 85` in-scope):** **Hit@3 = 0,9529 (81/85)**, Hit@5 = 0,9765 (83/85), MRR@3 = 0,8784 *(Target ≥ 0,85 tercapai)*
+  - **RAG Golden Test (`n = 14` in-scope):** **Hit@3 = 0,9286 (13/14)**, MRR@3 = 0,8929 *(Target ≥ 0,85 tercapai)*
 
 ### C. Evaluasi End-to-End Chatbot (Gemini Nyata `gemini-3.5-flash-lite` + Uji Kontrak)
 - **Contract & Error Simulation Tests ([test_api_contract.py](research/test_api_contract.py)):** **18/18 PASS** (`GET /`, `GET /health`, Swagger `/docs`, validasi HTTP 422, `product_id` tidak dikenal, proteksi opsional `X-API-Key`, simulasi `GEMINI_TIMEOUT`, `GEMINI_QUOTA_EXCEEDED`, `GEMINI_PROVIDER_ERROR` dengan graceful degradation, 10 OOS, dan 3 panggilan Gemini nyata).
-- **End-to-End Golden Test (`16` skenario):** **Reference Hit = 12/14 (85,71%)**, **0 ID halusinasi**, Golden OOS = **2/2** (`TQ-078` di Lapis 1 8 ms, `TQ-082` di Lapis 3 Gemini Guardrail), rata-rata latensi Gemini nyata = **1192 ms**.
-- **10 Skenario Informasi Tidak Tersedia (`no_data`):** **10/10** ditangani aman tanpa mengarang fakta (8 `status="no_data"` + 2 `status="out_of_scope"` untuk cabang/promo).
-- **10 Skenario Di Luar Konteks (`out_of_scope`):** **10/10** ditolak sopan dengan `references=[]` seluruhnya di Lapis 1 (Intent Model, **4–6 ms**, **0 panggilan Gemini**).
+- **End-to-End Penuh 60 Skenario (`--count 40`: 40 Golden berimbang 20 produk + 20 FAQ + 10 `no_data` + 10 `out_of_scope`):**
+  - **Reference Hit Rate = 95,0% (38/40)**, **Full Pass = 34/40**, **0 ID halusinasi** (4 permintaan terkena transient error 503 Free Tier dan tetap aman via fallback lokal `service_degraded` dengan Top-3 referensi tepat; auto-retry 1x untuk error 5xx telah diterapkan).
+  - **10 Skenario Informasi Tidak Tersedia (`no_data`):** **10/10** ditangani aman tanpa mengarang fakta (8 `status="no_data"` + 2 `status="out_of_scope"` untuk cabang/promo).
+  - **10 Skenario Di Luar Konteks (`out_of_scope`):** **10/10** ditolak sopan dengan `references=[]` seluruhnya di Lapis 1 (Intent Model, **4–12 ms**, **0 panggilan Gemini**).
+- **End-to-End Held-Out Golden Test (`16` skenario):** **Reference Hit = 12/14 (85,71%)**, **0 ID halusinasi**, Golden OOS = **2/2** (`TQ-078` di Lapis 1 8 ms, `TQ-082` di Lapis 3 Gemini Guardrail).
+- **Live Deployment (Railway Docker):** `https://brk-ai-engine-production.up.railway.app` (Swagger `/docs`, Health `/health`) — **10/10 live checks PASS**.
 
 Detail lengkap eksperimen, confusion matrix, dan analisis error tersedia di [research/README.md](research/README.md).
 
@@ -76,7 +83,7 @@ Detail lengkap eksperimen, confusion matrix, dan analisis error tersedia di [res
 | Dataset Intent (`403` baris) | Gabungan `intent_dataset_full_split.csv` DS 13 Des (`67/17/16`) + `intent_synthetic_v1.csv` (`200`) + augmentasi train-only `ai_aug_v2` (`103`) → [intent_dataset_v2.csv](data/intent/intent_dataset_v2.csv) | Sintetis & augmentasi (berlabel `data_origin`) |
 | Dataset Evaluasi RAG | `data/local/rag_golden_eval_full.json` (`100`) & `rag_golden_eval_test.json` (`16`) dari tim DS | Sintetis / Golden QA DS |
 | Model Utama (Main Quest) | `scikit-learn 1.9.1` (`TF-IDF` + `LogisticRegression` vs `LinearSVC`, dilatih sendiri dari data proyek) | Dilatih tim AI Engineer |
-| Model Embedding (Side Quest RAG) | `sentence-transformers 5.7.0` — `paraphrase-multilingual-MiniLM-L12-v2` (Hugging Face, lokal) | Pretrained pendukung RAG |
+| Model Embedding (Side Quest RAG) | Produksi: `gemini-embedding-001` (`google-genai`, 768-dim); Opsional lokal: `sentence-transformers 5.7.0` — `paraphrase-multilingual-MiniLM-L12-v2` | Pretrained pendukung RAG |
 | Vector Database (Side Quest RAG) | `chromadb 1.5.9` (persistent cosine HNSW di `model_assets/chroma/`) | Open-source lokal |
 | Generative AI API (Main Quest) | Google Gemini API (`google-genai 1.75.0`, model `gemini-3.5-flash-lite`) | Proprietary API |
 | Inference Server | `fastapi 0.167.0`, `pydantic 2.14.4`, `uvicorn 0.56.0`, `python-dotenv 1.2.4` (Python `3.13.0`) | Open-source |
@@ -98,12 +105,17 @@ ai_engine/
 │   └── gemini_generator.py  # Gemini Structured Output, system prompt few-shot, timeout 15s
 ├── data/
 │   ├── intent/              # Dataset intent v1 & v2 (ter-track Git)
-│   ├── local/               # Paket data bersih DS (di-ignore Git, dibangun via prepare_intent_data)
+│   ├── knowledge/           # Bundle data pengetahuan bersih DS untuk deploy (~108 KB)
+│   ├── local/               # Paket data bersih DS lengkap (di-ignore Git, dibangun via prepare_intent_data)
 │   └── samples/             # Data contoh untuk AI_ENGINE_MODE=mock
-├── model_assets/            # intent_model.joblib, chroma/, laporan JSON evaluasi (dibangun lokal)
+├── model_assets/            # intent_model.joblib, chroma/, laporan JSON evaluasi (dibangun lokal/saat build)
 ├── research/                # Skrip persiapan data, training/perbandingan, indexing & evaluasi
 ├── API_CONTRACT.md          # Kontrak integrasi lengkap untuk Backend Express FS
-└── requirements.txt         # Seluruh dependensi serving & RAG
+├── DEPLOY.md                # Panduan deployment Docker ke Railway
+├── Dockerfile               # Image Docker ringan (~212 MB RAM, auto-train saat build)
+├── railway.toml             # Konfigurasi healthcheck & App Sleeping Railway
+├── requirements-deploy.txt  # Dependensi minimal produksi (tanpa PyTorch)
+└── requirements.txt         # Seluruh dependensi serving & RAG lokal
 ```
 
 ---
@@ -155,4 +167,4 @@ Jalankan rangkaian uji otomatis:
 - **Ketergantungan kuota Gemini API:** Free tier Google AI Studio memiliki batas permintaan per menit/hari (RPM/RPD). Sistem meredamnya dengan memotong pertanyaan `out_of_scope` sebelum LLM serta menerapkan *graceful degradation* (`status: "service_degraded"`) dengan ringkasan lokal ChromaDB bila kuota tercapai atau terjadi timeout.
 - **Tinjauan manual:** Keluaran generatif tetap merupakan hasil prototipe dan perlu verifikasi sebelum dijadikan informasi resmi mitra.
 
-Lihat [API_CONTRACT.md](API_CONTRACT.md) untuk kontrak integrasi Express FS, [DEPLOY.md](DEPLOY.md) untuk panduan deploy ke Hugging Face Spaces (Docker SDK), dan [AGENTS.md](AGENTS.md) untuk daftar bukti Main Quest Gen AI.
+Lihat [API_CONTRACT.md](API_CONTRACT.md) untuk kontrak integrasi Express FS, [DEPLOY.md](DEPLOY.md) untuk panduan deploy ke Railway (Docker), dan [research/README.md](research/README.md) untuk rincian eksperimen, confusion matrix, dan laporan evaluasi lengkap.
